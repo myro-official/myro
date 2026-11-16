@@ -33,6 +33,7 @@
             scroll-behavior: smooth; 
             font-size: 16px; 
             overflow-x: hidden; 
+            overflow-x: clip; 
             max-width: 100%; 
             width: 100%;
         }
@@ -43,6 +44,7 @@
             color: var(--text-primary);
             line-height: 1.6;
             overflow-x: hidden;
+            overflow-x: clip;
             word-break: keep-all;
             max-width: 100%;
             width: 100%;
@@ -117,10 +119,10 @@
 
         /* Hero */
         .hero {
-            min-height: 100vh; display: flex; flex-direction: column;
-            align-items: center; justify-content: flex-start;
+            min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
             position: relative; overflow: hidden;
-            padding-top: 2rem; padding-bottom: 4rem;
+            padding-top: 4.5rem; padding-bottom: 11rem;
         }
         .hero-video { position: absolute; top: 50%; left: 50%; min-width: 100%; min-height: 100%; width: auto; height: auto; transform: translate(-50%,-50%); z-index: 0; object-fit: cover; }
         .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to bottom, var(--overlay-dark) 0%, var(--bg-primary) 100%); z-index: 1; }
@@ -151,6 +153,227 @@
             transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
         }
         .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.24); }
+        .hero-headline { font-size: clamp(1.15rem, 5vw, 2rem); font-weight: 600; line-height: 1.5; letter-spacing: -0.02em; color: var(--text-primary); text-shadow: 0 2px 10px rgba(0,0,0,0.5); margin-bottom: 1.2rem; word-break: keep-all; }
+        .hero-copy-line { margin-bottom: 0.9rem; line-height: 1.7; word-break: keep-all; color: rgba(255,255,255,0.95); font-size: clamp(1rem, 4vw, 1.3rem); font-weight: 400; }
+        .hero-sub { font-size: clamp(0.85rem, 3.4vw, 1.02rem); font-weight: 400; line-height: 1.8; color: rgba(255,255,255,0.72); letter-spacing: 0.02em; text-shadow: 0 2px 10px rgba(0,0,0,0.5); margin-bottom: 3rem; word-break: keep-all; }
+        .hero-tagline { margin-top: 1.1rem; margin-bottom: 0; color: var(--text-muted); font-size: clamp(0.65rem, 3vw, 0.85rem); }
+
+        /* ── 만든 사람 이야기 (DRIVEN BY) ── */
+        .story-section {
+            padding: clamp(2.5rem, 7vw, 4.5rem) 1.5rem clamp(5rem, 12vw, 8rem);
+            background: var(--bg-primary); text-align: center; position: relative; overflow: visible;
+            scroll-margin-top: 60px;
+        }
+        .story-section::before { content: ''; position: absolute; inset: 0; background: none; pointer-events: none; }
+        .story-section .container { position: relative; z-index: 2; }
+        .story-sub { font-family: 'Outfit', sans-serif; font-size: clamp(0.9rem, 3.4vw, 1.15rem); font-weight: 300; color: var(--text-muted); letter-spacing: 0.1em; margin-bottom: clamp(3.5rem, 9vw, 5.5rem); }
+        .story-beat { font-size: clamp(1rem, 3.9vw, 1.25rem); font-weight: 300; line-height: 2; color: rgba(255,255,255,0.85); max-width: 560px; margin: 0 auto 2.8rem; word-break: keep-all; }
+        .story-turn { font-size: clamp(1.3rem, 5.4vw, 2rem); font-weight: 600; line-height: 1.55; letter-spacing: -0.02em; color: #fff; max-width: 640px; margin: 4.5rem auto 2.6rem; word-break: keep-all; }
+        .story-note { font-size: 0.85rem; line-height: 1.8; color: var(--text-muted); max-width: 520px; margin: 3rem auto 0; word-break: keep-all; }
+        .story-note-key { display: inline-block; font-size: 1.02rem; font-weight: 700; color: #2EC8D8; margin-bottom: 0.5rem; }
+        .story-sign { font-family: 'Outfit', sans-serif; font-size: 0.85rem; letter-spacing: 0.08em; color: var(--text-muted); margin-top: 2.4rem; }
+        /* ── 이야기: 스크롤하면 하나씩 나타나는 고정(Pin) 장면 (MixR About 방식) ── */
+        .story-pin { position: relative; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+        .story-pin.is-pinned { height: calc(100vh + var(--pin-extra) * 1vh); height: calc(100svh + var(--pin-extra) * 1svh); }
+        .story-pin-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; text-align: center; padding: 4rem 0; }
+        .story-pin.is-pinned .story-pin-stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 4.5rem 0 3rem; }
+        .story-pin.is-pinned [data-step] { opacity: 0; will-change: opacity, transform; }
+        .story-pin .story-beat { margin: 0 auto; }
+        .story-pin .story-turn { margin: 0 auto; }
+        .story-pin .story-photos { margin: 0 auto; max-width: min(560px, 70vh); max-width: min(560px, 70svh); width: 100%; }
+        .story-pin .story-photos-single { max-width: min(300px, 34svh); }
+        .story-pin .story-photos-45 { max-width: min(300px, 38svh); }
+        .story-pin .hero-cta { margin: 0 auto; }
+        /* 배경 사진 + 왼쪽 정렬 (MixR About 방식) */
+        .story-pin-stage { text-align: left; align-items: flex-start; }
+        .story-pin-text { position: relative; z-index: 1; width: 100%; max-width: 620px; display: flex; flex-direction: column; align-items: flex-start; gap: 1.6rem; }
+        .story-pin.is-pinned .story-pin-stage { padding: 4.5rem 1.8rem 3rem; }
+        @media (min-width: 900px) { .story-pin.is-pinned .story-pin-stage { padding-left: calc(1.5rem + 14%); } }
+        .story-pin .story-beat, .story-pin .story-turn { margin: 0; text-align: left; max-width: none; text-shadow: 0 2px 18px rgba(5,10,20,0.6); }
+        .story-pin .story-beat { font-size: clamp(1.05rem, 4.2vw, 1.4rem); font-weight: 400; color: rgba(255,255,255,0.92); line-height: 1.85; }
+        .story-pin .story-turn { font-size: clamp(1.4rem, 6vw, 2.2rem); }
+        .story-pin .hero-cta { margin: 0.6rem 0 0; }
+        .story-cap { margin: 0; font-size: 0.88rem; letter-spacing: 0.04em; color: rgba(255,255,255,0.7); text-shadow: 0 2px 12px rgba(5,10,20,0.7); }
+        .story-pin-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: var(--bg-primary); }
+        .story-pin-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .story-pin-bg--pair { display: grid; grid-template-rows: 1fr 1fr; }
+        .story-pin-bg--pair img { position: static; }
+        @media (min-width: 900px) { .story-pin-bg--pair { grid-template-rows: none; grid-template-columns: 1fr 1fr; } }
+        .story-pin-bg::after { content: ''; position: absolute; inset: 0; z-index: 2; background:
+            linear-gradient(rgba(5,10,20,0.78), rgba(5,10,20,0.62) 50%, rgba(5,10,20,0.84)); }
+        .story-pin-bg--bright::after { background: linear-gradient(rgba(5,10,20,0.82), rgba(5,10,20,0.72) 50%, rgba(5,10,20,0.88)); }
+        @media (min-width: 900px) {
+            .story-pin-bg::after { background:
+                linear-gradient(90deg, rgba(5,10,20,0.92) 0%, rgba(5,10,20,0.55) 55%, rgba(5,10,20,0.3) 100%),
+                linear-gradient(rgba(5,10,20,0.5), rgba(5,10,20,0) 22%, rgba(5,10,20,0) 78%, rgba(5,10,20,0.6)); }
+        }
+        /* 사진은 화면의 일부만 차지 (배경이지만 작게): 폰은 위쪽 60%, 넓은 화면은 오른쪽 46% */
+        .story-pin-bg { inset: 0 0 auto 0; height: 60vh; height: 60svh; }
+        .story-pin-bg--pair { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+        .story-pin-bg::after { background: linear-gradient(rgba(5,10,20,0.55) 0%, rgba(5,10,20,0) 22%, rgba(5,10,20,0) 52%, var(--bg-primary) 100%); }
+        .story-pin-bg--bright::after { background: linear-gradient(rgba(5,10,20,0.55) 0%, rgba(5,10,20,0.2) 22%, rgba(5,10,20,0.15) 52%, var(--bg-primary) 100%); }
+        .story-pin--photo.is-pinned .story-pin-stage { justify-content: flex-end; padding-bottom: 3.5rem; }
+        @media (min-width: 900px) {
+            .story-pin-bg { inset: 0 0 0 auto; width: 46%; height: 100%; }
+            .story-pin-bg::after, .story-pin-bg--bright::after { background:
+                linear-gradient(90deg, var(--bg-primary) 0%, rgba(5,10,20,0) 45%),
+                linear-gradient(rgba(5,10,20,0.5), rgba(5,10,20,0) 20%, rgba(5,10,20,0) 80%, rgba(5,10,20,0.6)); }
+            .story-pin--photo.is-pinned .story-pin-stage { justify-content: center; padding-bottom: 3rem; }
+        }
+        /* 경계 없이 이어지게: 사진 영역 자체를 마스크로 위아래(넓은 화면은 왼쪽)부터 서서히 투명하게 */
+        .story-pin-bg { background: none; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 24%, #000 56%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 24%, #000 56%, transparent 100%); }
+        .story-pin-bg::after, .story-pin-bg--bright::after { background: rgba(5,10,20,0.22); }
+        .story-pin-bg--bright::after { background: rgba(5,10,20,0.4); }
+        /* 피부 사진 두 장: 크게 잘리지 않게 원래 비율로 작게, 가장자리는 부드럽게 녹임 */
+        .story-pin-bg--pair { display: flex; justify-content: center; align-items: center; gap: 4px; padding: 4rem 0.6rem 0; }
+        .story-pin-bg--pair img { position: static; width: 38vw; max-width: 210px; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+            -webkit-mask-image: radial-gradient(ellipse 56% 56% at 50% 50%, #000 40%, transparent 100%); mask-image: radial-gradient(ellipse 56% 56% at 50% 50%, #000 40%, transparent 100%); }
+        @media (min-width: 900px) {
+            .story-pin-bg { -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%); mask-image: linear-gradient(90deg, transparent 0%, #000 38%); }
+            .story-pin-bg::after, .story-pin-bg--bright::after { background: rgba(5,10,20,0.22); }
+            .story-pin-bg--bright::after { background: rgba(5,10,20,0.4); }
+            .story-pin-bg--pair { padding: 0 0 0 6%; }
+            .story-pin-bg--pair img { width: 14vw; max-width: 230px; }
+        }
+        /* 폰: 사진과 글을 한 덩어리로 붙여 세로 가운데에 (긴 화면에서도 사이가 벌어지지 않게) */
+        @media (max-width: 899px) {
+            .story-pin--photo.is-pinned .story-pin-stage { justify-content: center; padding: 4.5rem 1.8rem 2rem; gap: 0; }
+            .story-pin--photo .story-pin-bg { position: relative; inset: auto; flex: none; width: calc(100% + 3.6rem); margin: 0 -1.8rem; height: 50vh; height: 50svh;
+                -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 60%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 60%, transparent 100%); }
+            .story-pin--photo .story-pin-bg--pair { height: 36vh; height: 36svh; padding: 0; }
+            .story-pin--photo .story-pin-text { margin-top: -2.2rem; }
+        }
+        /* 피부 사진 두 장: 가장자리 번짐 없이 또렷한 사각형 (다른 사진과 같은 얇은 테두리) */
+        .story-pin--photo .story-pin-bg--pair { -webkit-mask-image: none; mask-image: none; }
+        .story-pin-bg--pair::after { display: none; }
+        .story-pin-bg--pair img { -webkit-mask-image: none; mask-image: none; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); }
+        /* 캡션은 사진 바로 아래, 글은 그 아래에 간격을 두고 */
+        .story-pin-bg--pair { flex-direction: column; gap: 0.7rem; }
+        .story-pair-photos { display: flex; justify-content: center; gap: 4px; }
+        .story-cap-under { margin: 0; text-align: center; font-size: 0.88rem; letter-spacing: 0.04em; color: rgba(255,255,255,0.72); text-shadow: 0 2px 12px rgba(5,10,20,0.7); }
+        @media (max-width: 899px) {
+            .story-pin--photo .story-pin-bg--pair { height: auto; }
+            .story-pin--pair .story-pin-text { margin-top: 1.6rem; }
+        }
+        /* 가운데 정렬 장면 (군 생활 루틴 문단) */
+        .story-pin--center .story-pin-stage { align-items: center; text-align: center; }
+        .story-pin--center .story-pin-text { align-items: center; }
+        .story-pin--center .story-beat { text-align: center; line-height: 2; text-wrap: balance; }
+        .story-pin .story-beat { text-wrap: pretty; }
+        @media (min-width: 900px) { .story-pin--center.is-pinned .story-pin-stage { padding-left: 1.8rem; } }
+        /* "그때의 나처럼…" 세 줄은 공백 없이 딱 붙여서 */
+        .story-pin--turn .story-pin-text { gap: 0; }
+        .story-pin--turn .story-turn { margin: 0; line-height: 1.4; }
+        .story-pin--turn .hero-cta { margin-top: 1.8rem; }
+        /* 제목과 첫 장면 사이 공백 줄이기: 첫 장면을 제목 쪽으로 당김 */
+        .story-sub { margin-bottom: 0.5rem; }
+        .story-pin--pair { margin-top: -16vh; margin-top: -16svh; }
+        /* 버튼과 고지 문구 사이 공백: 마지막 장면의 빈 아래쪽으로 고지를 끌어올림 */
+        /* 넓은 화면: 왼쪽으로 사라지는 구간을 짧게(얼굴이 가려지지 않게), 야외 사진은 오른쪽으로 조금 이동 */
+        @media (min-width: 900px) {
+            .story-pin-bg { -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%); mask-image: linear-gradient(90deg, transparent 0%, #000 14%); }
+            .story-pin-bg--bright { right: 0; width: 56%; }
+            .story-pin-bg--bright { -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%); mask-image: linear-gradient(90deg, transparent 0%, #000 5%); }
+            .story-pin-bg--bright::after { background: rgba(5,10,20,0.18); }
+        }
+        /* 마지막 장면: 가운데 정렬 + 버튼과 고지 문구가 한 덩어리로 동시에 */
+        .story-pin--center .story-turn { text-align: center; text-wrap: balance; }
+        .story-final { display: flex; flex-direction: column; align-items: center; gap: 1.6rem; margin-top: 1.8rem; }
+        .story-final .hero-cta { margin: 0; white-space: nowrap; padding-left: 2.2rem; padding-right: 2.2rem; }
+        .story-final .story-note { margin: 0; text-align: center; }
+        /* 루틴 문단 장면: 흰 수건 사진을 어둡게 눌러 배경으로, 제품 누끼는 글 아래에 차례로 */
+        .story-pin-bg--full { inset: 0; width: auto; height: auto;
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%); }
+        .story-pin-bg--full::after { background: rgba(5,10,20,0.8); }
+        @media (min-width: 900px) { .story-pin-bg--full { inset: 0; width: auto; height: auto; } }
+        .story-props { display: flex; justify-content: center; align-items: center; gap: clamp(0.8rem, 4vw, 2rem); margin-top: 2.2rem; }
+        .story-prop { width: 26vw; max-width: 130px; height: auto; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.5)); }
+        @media (min-width: 900px) { .story-prop { max-width: 170px; } }
+        /* 스크롤 유도 표시 */
+        .scroll-cue { position: absolute; left: 50%; transform: translateX(-50%); bottom: 1.6rem; z-index: 11; display: flex; flex-direction: column; align-items: center; gap: 0.55rem; font-family: 'Outfit', sans-serif; font-size: 0.68rem; letter-spacing: 0.3em; color: rgba(255,255,255,0.6); pointer-events: none; }
+        .scroll-cue::after { content: ''; width: 1px; height: 36px; background: linear-gradient(to bottom, rgba(255,255,255,0.75), rgba(255,255,255,0)); transform-origin: top; animation: cueDrop 1.9s ease-in-out infinite; }
+        @keyframes cueDrop { 0% { transform: scaleY(0); opacity: 0; } 40% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1) translateY(12px); opacity: 0; } }
+        .scroll-cue--story { bottom: 6rem; z-index: 3; }
+        .scroll-cue--hero { position: relative; left: auto; bottom: auto; transform: none; margin: 2.4rem auto 0; }
+        .scroll-cue--hero { font-family: 'Inter', 'IBM Plex Sans KR', sans-serif; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em; color: rgba(255,255,255,0.7); }
+        .story-pin:not(.is-pinned) .scroll-cue { display: none; }
+        @media (prefers-reduced-motion: reduce) { .scroll-cue::after { animation: none; opacity: 0.7; } }
+        /* 정보 라벨은 상자 없이 글자 + 밑줄, 누르는 것만 버튼 (How MYRO Works 바깥 영역만; 스타터팩 팝업 안은 따로) */
+        .how-step .how-step-note { border: 0; border-radius: 0; padding: 0; font-size: 0.85rem; margin-top: 0.8rem;
+            text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.4em; text-decoration-color: rgba(46,200,216,0.6); }
+        .how-beyond .how-beyond-tags { gap: 0.6rem 1.6rem; }
+        .how-beyond .how-beyond-tag { border: 0; padding: 0; font-size: 0.95rem;
+            text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.45em; text-decoration-color: rgba(255,255,255,0.3); }
+        /* 스타터팩 버튼: 눌러야 한다는 게 보이도록 면 + 화살표 + 눌림 반응 */
+        .how-step .how-step-btn { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.5); color: #fff; padding: 0.85rem 1.5rem; font-size: 0.95rem; font-weight: 600; display: flex; width: fit-content; margin: 1.1rem auto 0; align-items: center; gap: 0.6rem; cursor: pointer; transition: background 0.25s ease, border-color 0.25s ease, transform 0.15s ease; }
+        .how-step .how-step-btn::after { content: '\2192'; font-weight: 400; transition: transform 0.25s ease; }
+        .how-step .how-step-btn:hover { background: rgba(46,200,216,0.16); border-color: #2EC8D8; }
+        .how-step .how-step-btn:hover::after { transform: translateX(4px); }
+        .how-step .how-step-btn:active { transform: scale(0.97); }
+        .hero-mark { display: block; width: 40px; height: auto; margin: 2.6rem auto 0; opacity: 0.92; }
+        /* 버튼 모양 통일: 모두 거의 직각, 아래로 이동하는 버튼은 ↓ */
+        .hero-cta, .floating-start-cta, .how-step .how-step-btn { border-radius: 2px; }
+        .hero-cta--down::after { content: '\2193'; margin-left: 0.6rem; font-weight: 400; letter-spacing: 0; }
+        .hero-cta--down { white-space: nowrap; }
+        @media (max-width: 420px) { .hero-cta--down { padding-left: 2rem; padding-right: 2rem; letter-spacing: 0.08em; } }
+        /* 첫 화면 위쪽: 로고 심볼 + 태그라인 */
+        .hero-brandtop { position: relative; z-index: 10; text-align: center; margin: 0 auto 1.4rem; }
+        .hero-brandtop .hero-mark { margin: 0 auto 0.9rem; }
+        .hero-brandtop .hero-tagline { margin: 0; }
+        /* 이야기 장면의 스크롤 안내: 글자 + 선 */
+        .scroll-cue--story { font-family: 'Inter', 'IBM Plex Sans KR', sans-serif; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em; color: rgba(255,255,255,0.7); }
+        /* 폰: 스크롤 안내가 들어갈 자리를 아래에 비워 글과 겹치지 않게 (마지막 장면 제외) */
+        @media (max-width: 899px) {
+            .story-pin.is-pinned:not(.story-pin--turn) .story-pin-stage,
+            .story-pin--photo.is-pinned:not(.story-pin--turn) .story-pin-stage { padding-bottom: 9rem; }
+            .scroll-cue--story { bottom: 4.6rem; }
+        }
+        .hero-brandtop { margin-bottom: 1.2rem; }
+        .hero-brandtop .hero-mark { margin: 0 auto; }
+        .hero-tagline--under { position: relative; z-index: 10; margin: 0.7rem 0 1.8rem; text-align: center; }
+        /* 상단 메뉴 로고: 심볼 + 글자 */
+        .nav-logo { display: inline-flex; align-items: center; gap: 0.6rem; }
+        .nav-mark { width: auto; height: 1.9rem; display: block; opacity: 0.95; }
+        .story-after { display: block; margin-top: 1.3rem; font-weight: 600; color: #fff; }
+        .story-pin .story-list { margin-top: 1.6rem; color: rgba(255,255,255,0.82); }
+        /* 컴퓨터: 첫 화면을 아래 기준으로 맞춤. 큰 MYRO는 위가 살짝 잘리고 버튼까지 한 화면에 보임 */
+        @media (min-width: 900px) {
+            .hero { height: 100vh; height: 100svh; justify-content: flex-end; padding-top: 0; padding-bottom: 3rem; }
+        }
+        /* 컴퓨터: 군대 사진 장면은 사진을 왼쪽, 글을 오른쪽에 */
+        @media (min-width: 900px) {
+            .story-pin--flip .story-pin-bg { inset: 0 auto 0 0; -webkit-mask-image: linear-gradient(270deg, transparent 0%, #000 14%); mask-image: linear-gradient(270deg, transparent 0%, #000 14%); }
+            .story-pin--flip .story-pin-bg::after { background:
+                linear-gradient(270deg, var(--bg-primary) 0%, rgba(5,10,20,0) 45%),
+                linear-gradient(rgba(5,10,20,0.5), rgba(5,10,20,0) 20%, rgba(5,10,20,0) 80%, rgba(5,10,20,0.6)); }
+            .story-pin--flip.is-pinned .story-pin-stage { padding-left: 54%; }
+            .story-pin--flip .story-pin-bg img { object-position: 100% center; }
+        }
+        /* 소품 장면: 글이 한 단계 늘어 세로로 길어져서 간격을 줄이고, 스크롤 안내를 맨 아래로 */
+        /* 소품 장면: 글과 사진을 화면 높이에 맞춰 키우고, 스크롤 안내는 글 아래에 */
+        .story-pin--props .scroll-cue--flow { position: relative; left: auto; bottom: auto; transform: none; margin-top: 1rem; }
+        .story-pin.story-pin--props .story-beat { font-size: clamp(1.02rem, 2.3svh, 1.35rem); line-height: 1.7; }
+        .story-pin--props .story-prop { max-width: min(150px, 15.5svh); width: 27vw; }
+        .story-pin--props .story-props { margin-top: 1.2rem; }
+        .story-pin.story-pin--props .story-list { margin-top: 1.1rem; }
+        .story-pin.is-pinned.story-pin--props .story-pin-stage { padding-top: 4.8rem; padding-bottom: 2rem; }
+        @media (max-height: 760px) {
+            .story-pin.story-pin--props .story-beat { font-size: 1rem; line-height: 1.55; }
+            .story-pin--props .story-prop { max-width: 11svh; }
+            .story-pin--props .story-props { margin-top: 0.7rem; }
+            .story-pin.story-pin--props .story-list { margin-top: 0.7rem; }
+            .story-pin--props .scroll-cue--flow { margin-top: 0.5rem; gap: 0.3rem; }
+            .story-pin--props .scroll-cue--flow::after { height: 22px; }
+        }
+        /* JS 없음 / 모션 줄임: 사진은 글 위에 일반 이미지로 */
+        .story-pin:not(.is-pinned) .story-pin-bg { position: relative; opacity: 1; height: 60vw; max-height: 420px; margin: 0 0 1.4rem; }
+        .story-photos { max-width: 560px; margin: 0 auto 3.2rem; }
+        .story-photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+        .story-photo-grid img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; display: block; border: 1px solid rgba(255,255,255,0.14); }
+        .story-photos-single { max-width: 300px; }
+        .story-photos-single img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; display: block; border: 1px solid rgba(255,255,255,0.14); }
+        .story-photos-45 img { aspect-ratio: 4 / 5; }
+        .story-photos figcaption { margin-top: 0.9rem; font-size: 0.88rem; letter-spacing: 0.04em; color: rgba(255,255,255,0.7); }
 
         /* ── 추구미란? 섹션 ── */
         .chugumi-intro {
@@ -164,7 +387,7 @@
         .chugumi-intro::before {
             content: '';
             position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-            background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.03) 0%, transparent 70%);
+            background: none;
             pointer-events: none;
         }
         .chugumi-title {
@@ -292,13 +515,61 @@
         .how-step { flex: 1; min-width: 160px; text-align: center; padding: 1.2rem 1rem; }
         .how-step-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; color: rgba(255,255,255,0.35); display: block; line-height: 1; margin-bottom: 0.6rem; }
         .how-step-title { font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 0.6rem; letter-spacing: 0.02em; }
-        .how-step-desc { font-size: 0.95rem; color: var(--text-muted); line-height: 1.8; }
+        .how-step-desc { font-size: 0.95rem; color: var(--text-muted); line-height: 1.8; word-break: keep-all; }
         .how-arrow { display: flex; align-items: center; padding: 0 0.2rem; margin-top: 2.4rem; color: rgba(255,255,255,0.18); font-size: 1.1rem; flex-shrink: 0; }
         @media (max-width: 600px) { .how-arrow { display: none; } .how-step { min-width: 100%; border-bottom: 1px solid rgba(255,255,255,0.05); padding: 1.4rem 0; } }
         .how-beyond { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 3rem; padding-bottom: 1rem; text-align: center; max-width: 600px; margin: 0 auto 5rem; }
         .how-beyond-headline { font-size: clamp(1rem, 3.5vw, 1.4rem); font-weight: 700; color: #fff; letter-spacing: 0.01em; margin-bottom: 1.4rem; }
         .how-beyond-tags { display: flex; align-items: center; justify-content: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.8rem; }
         .how-beyond-tag { font-size: 1rem; color: var(--text-muted); padding: 0.75rem 1.5rem; border: 1px solid rgba(255,255,255,0.15); letter-spacing: 0.04em; }
+        /* ── 스타터팩 섹션 ── */
+        .pack-section { padding: clamp(5rem, 13vw, 9rem) 1.5rem; background: var(--bg-primary); text-align: center; position: relative; scroll-margin-top: 60px; }
+        .pack-section .container { max-width: 680px; margin: 0 auto; }
+        .pack-name { font-size: clamp(1rem, 3.8vw, 1.2rem); font-weight: 600; letter-spacing: 0.02em; color: #fff; margin: 0.2rem 0 1rem; word-break: keep-all; }
+        .pack-status { display: inline-block; font-size: 0.8rem; letter-spacing: 0.04em; color: #2EC8D8; border: 1px solid rgba(46,200,216,0.45); padding: 0.3rem 0.9rem; margin: 0.4rem 0 1.8rem; }
+        .pack-lead { font-size: clamp(1.2rem, 4.8vw, 1.7rem); font-weight: 600; line-height: 1.55; letter-spacing: -0.02em; color: #fff; margin-bottom: 1rem; word-break: keep-all; }
+        .pack-intro { font-size: clamp(0.95rem, 3.6vw, 1.1rem); font-weight: 300; line-height: 1.9; color: rgba(255,255,255,0.8); word-break: keep-all; margin-bottom: 3rem; }
+        .pack-list { list-style: none; text-align: left; border-top: 1px solid rgba(255,255,255,0.1); margin: 0 auto 2.8rem; padding: 0; }
+        .pack-item { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .pack-item-num { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; color: rgba(255,255,255,0.3); min-width: 1.9rem; line-height: 1.4; }
+        .pack-item b { display: block; font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 0.15rem; }
+        .pack-item span { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; word-break: keep-all; }
+        .pack-drop { border: 1px solid rgba(255,255,255,0.18); margin: 0 auto 2.8rem; text-align: left; }
+        .pack-drop summary { list-style: none; cursor: pointer; padding: 1.1rem 1.2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+        .pack-drop summary::-webkit-details-marker { display: none; }
+        .pack-drop summary::after { content: '+'; color: #2EC8D8; font-size: 1.5rem; font-weight: 300; line-height: 1; flex-shrink: 0; }
+        .pack-drop[open] summary::after { content: '\2212'; }
+        .pack-drop-title { display: block; font-size: 1rem; font-weight: 600; color: #fff; }
+        .pack-drop-sub { display: block; font-size: 0.82rem; color: var(--text-muted); margin-top: 0.2rem; }
+        .pack-drop .pack-list { margin: 0; padding: 0 1.2rem; border-top: 1px solid rgba(255,255,255,0.1); }
+        .pack-drop .pack-item:last-child { border-bottom: 0; }
+        .pack-types-title { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.9rem; }
+        .pack-types { display: flex; justify-content: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1rem; }
+        .pack-types-note { font-size: 0.85rem; color: var(--text-muted); word-break: keep-all; margin-bottom: 2.8rem; }
+        .pack-types .how-beyond-tag { font-size: 0.88rem; padding: 0.55rem 1rem; }
+        .pack-foot { font-size: 0.9rem; line-height: 1.9; color: var(--text-muted); word-break: keep-all; margin-bottom: 2.2rem; }
+        .pack-foot strong { color: #fff; font-weight: 600; }
+        .how-step-btn { display: block; margin: 1rem auto 0; background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.35); border-radius: 0; padding: 0.65rem 1.2rem; font-family: inherit; font-size: 0.88rem; font-weight: 600; letter-spacing: 0.02em; cursor: pointer; transition: border-color 0.25s ease, background 0.25s ease; }
+        .how-step-btn:hover { border-color: #2EC8D8; background: rgba(46,200,216,0.08); }
+        /* 스타터팩 팝업 */
+        .pack-modal { position: fixed; inset: 0; z-index: 10050; display: none; align-items: center; justify-content: center; padding: 1rem; background: rgba(5,10,20,0.55); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); touch-action: none; }
+        .pack-modal.open { display: flex; animation: packFade 0.25s ease both; }
+        @keyframes packFade { from { opacity: 0; } to { opacity: 1; } }
+        .pack-modal-panel { position: relative; width: 100%; max-width: 560px; max-height: 88vh; max-height: 88dvh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y; background: #081020; border: 1px solid rgba(255,255,255,0.14); padding: 3rem 1.4rem 2.2rem; text-align: center; outline: none; }
+        .pack-modal-close { position: absolute; top: 0.5rem; right: 0.6rem; width: 2.6rem; height: 2.6rem; background: none; border: none; color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer; }
+        .pack-modal .chugumi-title { font-size: clamp(2.6rem, 12vw, 4.2rem); margin-bottom: 0.6rem; }
+        .pack-modal .pack-drops { margin: 0 auto 2.4rem; }
+        .pack-modal .pack-drop { margin: 0 auto 0.7rem; }
+        .pack-modal .pack-intro { margin-bottom: 2.2rem; }
+        .how-flow-4 { max-width: 960px; }
+        .how-flow-5 { max-width: 1080px; }
+        .how-beyond-headline-lg { font-size: clamp(1.25rem, 5.2vw, 1.8rem); margin-bottom: 1rem; }
+        .how-beyond-note { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; word-break: keep-all; margin: 0 auto; }
+        .how-beyond-headline-lg + .how-beyond-sub { margin-top: 3rem; padding-top: 2.4rem; border-top: 1px solid rgba(255,255,255,0.06); }
+        .how-step-note { display: inline-block; margin-top: 0.7rem; font-size: 0.78rem; letter-spacing: 0.04em; color: #2EC8D8; border: 1px solid rgba(46,200,216,0.45); border-radius: 0; padding: 0.28rem 0.8rem; }
+        .how-beyond-headline { line-height: 1.6; word-break: keep-all; }
+        .how-beyond-sub { font-size: 0.95rem; color: var(--text-muted); margin: 0 auto 1.4rem; word-break: keep-all; }
+        .how-beyond-close { font-size: 0.9rem !important; font-weight: 400 !important; color: var(--text-muted) !important; line-height: 1.7; word-break: keep-all; }
         .how-beyond-close { font-size: clamp(1rem, 3.5vw, 1.4rem); font-weight: 700; color: #fff; letter-spacing: 0.01em; }
 
         /* Naming Section */
@@ -947,7 +1218,7 @@
     </div>
 
     <nav id="navbar">
-        <a href="#" class="nav-logo">MYRO</a>
+        <a href="#" class="nav-logo"><img class="nav-mark" src="logo-mark.png" alt="" width="221" height="298"><span>MYRO</span></a>
         <div class="nav-menu">
             <div class="nav-links">
                 <a href="#" class="nav-link" onclick="event.preventDefault(); openOriginOverlay()">Origin</a>
@@ -982,82 +1253,158 @@
         <div class="mega-logo-container">
             <span class="mega-logo">MYRO</span>
         </div>
+        <p class="hero-title hero-tagline hero-tagline--under">Make Yourself, Reflect On</p>
         <div class="hero-content">
-            <h1 class="hero-title">Make Yourself, Reflect On</h1>
-            <p class="hero-copy">남자의 <strong>자기관리</strong>.<br>당신이 되고 싶은 <strong>진짜 당신</strong>의 모습.<br><strong>변화의 시작</strong>을 책임집니다.</p>
-            <a href="#chugumi-section" class="hero-cta">MYRO 미리보기</a>
+            <h1 class="hero-headline">마스크 없이는 사람들을 못 만나던<br>내가 지킨 작은 루틴들</h1>
+            <p class="hero-sub">피부 고민이 있는 남자들을 위한<br>앱으로 따라가는 4주 루틴과 스타터팩</p>
+            <a href="#story-section" class="hero-cta hero-cta--down">어떻게 지켰는지 보기</a>
         </div>
     </section>
 
-    <!-- ── 추구미란? 섹션 ── -->
+    <!-- ── 만든 사람 이야기 (DRIVEN BY) ── -->
+    <section class="story-section" id="story-section">
+        <div class="container">
+            <h2 class="chugumi-title reveal">My Story</h2>
+            <p class="story-sub reveal">MYRO를 만든 이유</p>
+
+            <div class="story-pin story-pin--photo story-pin--pair" data-steps="2" data-step-vh="14" data-hold-vh="34" data-lead-vh="26">
+                <div class="story-pin-stage">
+                    <div class="scroll-cue scroll-cue--story" aria-hidden="true"><span>아래로 스크롤</span></div>
+                    <div class="story-pin-bg story-pin-bg--pair">
+                        <div class="story-pair-photos">
+                            <img src="story-1.jpg" alt="스무 살 7월, 볼 전체에 붉은 염증이 퍼진 모습" loading="lazy" decoding="async">
+                            <img src="story-2.jpg" alt="스무 살 7월, 볼에 여드름과 붉은 자국이 많은 모습" loading="lazy" decoding="async">
+                        </div>
+                        <p class="story-cap-under">스무 살 7월의 내 얼굴</p>
+                    </div>
+                    <div class="story-pin-text">
+                        <p class="story-beat" data-step="0">스무 살 무렵부터 화농성 여드름과 염증이 심해졌습니다.</p>
+                        <p class="story-beat" data-step="1">볼은 붉게 곪았고, 마스크 없이는 사람을 만나기 어려웠습니다.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-pin story-pin--photo" data-steps="1" data-step-vh="14" data-hold-vh="40" data-lead-vh="26">
+                <div class="story-pin-stage">
+                    <div class="scroll-cue scroll-cue--story" aria-hidden="true"><span>아래로 스크롤</span></div>
+                    <div class="story-pin-bg " aria-hidden="true">
+                        <img src="story-5.jpg" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <div class="story-pin-text">
+                        <p class="story-beat" data-step="0">사진을 찍을 때는 항상 얼굴을 가렸고,<br>사람을 대할 때마다 작아졌습니다.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-pin story-pin--photo story-pin--flip" data-steps="1" data-step-vh="14" data-hold-vh="40" data-lead-vh="26">
+                <div class="story-pin-stage">
+                    <div class="scroll-cue scroll-cue--story" aria-hidden="true"><span>아래로 스크롤</span></div>
+                    <div class="story-pin-bg " aria-hidden="true">
+                        <img src="story-6.jpg" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <div class="story-pin-text">
+                        <p class="story-beat" data-step="0">염증이 너무 심해져 가라앉지 않아,<br>입대 전 피부과에서 약을 처방받았고,<br>염증은 잡았습니다.<span class="story-after">하지만 변화는 그다음부터였습니다.</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-pin story-pin--center story-pin--props" data-steps="5" data-step-vh="14" data-hold-vh="30" data-lead-vh="26">
+                <div class="story-pin-stage">
+                    <div class="story-pin-bg story-pin-bg--full" aria-hidden="true">
+                        <img src="story-bg-towel.jpg" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <div class="story-pin-text">
+                        <p class="story-beat" data-step="0">어딜 가나 자신 있게<br>사람들을 마주하고 싶었기에,<br>군 생활 동안에는 이전에는 하지 않았던<br>작은 일들을 간절한 마음으로<br>꾸준히 쌓아갔습니다.</p>
+                        <div class="story-props">
+                            <img class="story-prop" data-step="1" src="story-food.webp" alt="달걀과 채소를 곁들인 식사" loading="lazy" decoding="async">
+                            <img class="story-prop" data-step="2" src="story-mask.webp" alt="마스크팩" loading="lazy" decoding="async">
+                            <img class="story-prop" data-step="3" src="story-pillow.webp" alt="베개" loading="lazy" decoding="async">
+                        </div>
+                        <p class="story-beat story-list" data-step="4">규칙적인 식습관, 생활습관, 세안,<br>하루 한 장의 마스크팩,<br>이틀에 한 번 베개커버 교체 등<br>피부에 도움이 되고자 했던 루틴들을<br>하나씩 몸에 익혔습니다.</p>
+                        <div class="scroll-cue scroll-cue--story scroll-cue--flow" aria-hidden="true"><span>아래로 스크롤</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-pin story-pin--photo" data-steps="1" data-step-vh="14" data-hold-vh="40" data-lead-vh="26">
+                <div class="story-pin-stage">
+                    <div class="scroll-cue scroll-cue--story" aria-hidden="true"><span>아래로 스크롤</span></div>
+                    <div class="story-pin-bg story-pin-bg--bright" aria-hidden="true">
+                        <img src="story-7.jpg" alt="" loading="lazy" decoding="async">
+                    </div>
+                    <div class="story-pin-text">
+                        <p class="story-beat" data-step="0">그 작은 꾸준함이 쌓여 피부는 회복되어 갔고,<br>지금은 어딜 가나 피부가 좋다는 말을 듣고,<br>자신감과 자존감을 되찾았습니다.<br>먼저 움츠러들지 않습니다.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-pin story-pin--turn story-pin--center" data-steps="4" data-step-vh="14" data-hold-vh="12" data-lead-vh="26">
+                <div class="story-pin-stage">
+                    <div class="story-pin-text">
+                        <p class="story-turn" data-step="0">저는 그 시간을 지나왔지만,</p>
+                        <p class="story-turn" data-step="1">지금도 같은 고통을 겪는 사람들이 있습니다.</p>
+                        <p class="story-turn" data-step="2">그래서 직접 만들어보기로 했습니다.</p>
+                        <div class="story-final" data-step="3">
+                            <a href="#chugumi-section" class="hero-cta hero-cta--down">작은 변화 시작하기</a>
+                            <p class="story-note"><strong class="story-note-key">개인의 경험이며 결과는 사람마다 다릅니다.</strong><br>MYRO는 진단이나 치료를 하지 않으며,<br>피부 상태가 심하면 피부과 진료를 권합니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ── How MYRO Works (4주 진행 방식) ── -->
     <section class="chugumi-intro reveal" id="chugumi-section">
         <div class="container">
             <h2 class="chugumi-title">How MYRO Works</h2>
-            <p class="chugumi-def" style="margin-bottom: 3rem;">MYRO는 남자의 자기관리를 고민에서 시작합니다.</p>
+            <p class="chugumi-def" style="margin-bottom: 3rem;">처음부터 많이 하지 않습니다.<br>꾸준함을 도와, 4주 완주까지 함께합니다.</p>
 
-            <div class="how-flow reveal">
+            <div class="how-flow how-flow-5 reveal">
                 <div class="how-step">
                     <span class="how-step-num">01</span>
-                    <p class="how-step-title">고민 선택</p>
-                    <p class="how-step-desc">피부·인상·헤어·스타일·체형<br><span style="color:#ff4d4d;font-weight:600;">지금 당장 바꾸고 싶은 것</span><br>하나부터 시작해<br>5가지 영역 모두</p>
+                    <p class="how-step-title">피부 고민 입력하기</p>
+                    <p class="how-step-desc">앱에 현재 나의 피부 고민을 입력하고,<br>내 피부 타입을 확인합니다.<br>타입을 모르면 질문으로<br>함께 알아봅니다.</p>
                 </div>
                 <span class="how-arrow">→</span>
                 <div class="how-step">
                     <span class="how-step-num">02</span>
-                    <p class="how-step-title">AI 얼굴 분석</p>
-                    <p class="how-step-desc">앞모습·옆모습 사진으로<br>분위기·정밀 분석을 통해<br>당신의 얼굴·이미지<br><span style="color:#ff4d4d;font-weight:600;">즉시 진단</span></p>
+                    <p class="how-step-title">피부 상태 확인하기</p>
+                    <p class="how-step-desc">AI가 사진을 분석해<br>지금 피부 상태를 확인합니다.<br>앱이 열리면 스타터팩 없이<br>3일 먼저 체험할 수 있습니다.</p>
+                    <span class="how-step-note">3일 무료 체험</span>
                 </div>
                 <span class="how-arrow">→</span>
                 <div class="how-step">
                     <span class="how-step-num">03</span>
-                    <p class="how-step-title">맞춤 루틴 제공</p>
-                    <p class="how-step-desc">분석 결과·생활패턴·소비력을<br>고려한 당신만의<br><span style="color:#ff4d4d;font-weight:600;">4주</span> <span style="color:#ff4d4d;font-weight:600;">개인화 루틴</span><br><span style="display:inline-block;margin-top:0.8rem;font-size:0.78rem;color:rgba(255,255,255,0.55);">정확성과 전문성을 위한<br>영역별 전문가 2차 검토 진행</span></p>
+                    <p class="how-step-title">4주 루틴 스타터팩 받기</p>
+                    <p class="how-step-desc">확인한 피부 타입에 맞는<br>MYRO 스몰 스타트를<br>배송받습니다.</p>
+                    <span class="how-step-note">예약판매</span>
+                    <button type="button" class="how-step-btn" data-open-pack>스타터팩이 궁금해요!</button>
+                </div>
+                <span class="how-arrow">→</span>
+                <div class="how-step">
+                    <span class="how-step-num">04</span>
+                    <p class="how-step-title">앱과 함께 4주 루틴</p>
+                    <p class="how-step-desc">스타터팩 제품을 바탕으로<br>앱에서 하루씩 따라갑니다.<br>주차마다 하나씩 더합니다.</p>
+                </div>
+                <span class="how-arrow">→</span>
+                <div class="how-step">
+                    <span class="how-step-num">05</span>
+                    <p class="how-step-title">4주 뒤 다시 확인하기</p>
+                    <p class="how-step-desc">같은 조건으로 다시 찍어<br>처음 기록과 비교합니다.</p>
                 </div>
             </div>
 
             <div class="how-beyond reveal reveal-delay-1">
-                <p class="how-beyond-headline">루틴만으로는 변화가 힘든 것을 알기에,</p>
+                <p class="how-beyond-headline how-beyond-headline-lg">작은 변화를 하나씩 쌓아,<br>바뀌어가는 나를 직접 확인합니다.</p>
+                <p class="how-beyond-sub">내 피부 타입과 생활 시간에 맞춘<br>루틴을 앱으로 따라갑니다.</p>
                 <div class="how-beyond-tags">
                     <span class="how-beyond-tag">일일 체크인</span>
-                    <span class="how-beyond-tag">개인화 알림</span>
-                    <span class="how-beyond-tag">습관화 설계</span>
-                    <span class="how-beyond-tag">전후 리포트</span>
-                    <span class="how-beyond-tag">완주자 커뮤니티</span>
+                    <span class="how-beyond-tag">루틴 알림</span>
+                    <span class="how-beyond-tag">4주 기록</span>
                 </div>
-                <p class="how-beyond-close">변화가 자리잡을 때까지 함께합니다.</p>
-            </div>
-
-            <div class="chugumi-photos">
-                <div class="chugumi-photo-wrap reveal reveal-delay-1">
-                    <img src="workout.png" alt="Workout">
-                    <div class="chugumi-photo-label">WORKOUT</div>
-                </div>
-                <div class="chugumi-photo-wrap reveal reveal-delay-2">
-                    <img src="hair.png" alt="Hair">
-                    <div class="chugumi-photo-label">HAIR</div>
-                </div>
-                <div class="chugumi-photo-wrap reveal reveal-delay-3">
-                    <img src="skin.png" alt="Skin">
-                    <div class="chugumi-photo-label">SKIN</div>
-                </div>
-                <div class="chugumi-photo-wrap reveal reveal-delay-4">
-                    <img src="style.jpg" alt="Style">
-                    <div class="chugumi-photo-label">STYLE</div>
-                </div>
-                <div class="chugumi-photo-wrap reveal reveal-delay-5">
-                    <img src="grooming.png" alt="Grooming">
-                    <div class="chugumi-photo-label">GROOMING</div>
-                </div>
-            </div>
-
-            <div class="chugumi-connect reveal">
-                <span class="chugumi-connect-line"></span>
-                <p>
-                    <span style="font-weight:600; color:#fff;">남자의 자기관리.</span><br>
-                    어떻게 시작할지 몰라 미뤄왔거나,<br>
-                    시작했지만 끝내 포기했다면.<br>
-                    <strong>그 시작점이자 완주점이 되겠습니다. MYRO.</strong>
-                </p>
+                <p class="how-beyond-close">1기는 스타터팩과 앱을 함께 제공합니다.<br>앱은 개발 중이며, 일정이 정해지면 신청하신 분께 알려드립니다.</p>
             </div>
         </div>
     </section>
@@ -1420,8 +1767,58 @@
 
 
 
+    <!-- ── 스타터팩 팝업 ── -->
+    <div class="pack-modal" id="packModal" role="dialog" aria-modal="true" aria-labelledby="packModalTitle" aria-hidden="true">
+        <div class="pack-modal-panel" id="packModalPanel" tabindex="-1">
+            <button type="button" class="pack-modal-close" id="packModalClose" aria-label="닫기">&times;</button>
+            <h2 class="chugumi-title" id="packModalTitle">Starter Pack</h2>
+            <p class="pack-name">MYRO 스몰 스타트 · 4주 루틴 스타터팩</p>
+            <span class="pack-status">예약판매 알림 신청 중 · 신청은 결제가 아닙니다</span>
+            <p class="pack-lead">하나씩 찾아보지 않아도 되는<br>4주 루틴 한 세트</p>
+            <p class="pack-intro">제가 루틴에 쓰던 아이템들을 기준으로 골랐습니다.<br>피부 타입에 맞게 구성했고, 앱에서 순서대로 따라갑니다.</p>
+
+            <div class="pack-drops">
+                <details class="pack-drop">
+                    <summary><span><span class="pack-drop-title">시작 카드</span><span class="pack-drop-sub">앱으로 이어지는 첫 안내</span></span></summary>
+                    <ul class="pack-list">
+                        <li class="pack-item"><span class="pack-item-num">01</span><div><b>시작 카드</b><span>앱 연결 QR, 첫날 안내, 새 제품 패치테스트 주의</span></div></li>
+                    </ul>
+                </details>
+                <details class="pack-drop">
+                    <summary><span><span class="pack-drop-title">위생용품 4가지</span><span class="pack-drop-sub">베개커버 · 페이스타올 · 헤어밴드 · 소독티슈</span></span></summary>
+                    <ul class="pack-list">
+                        <li class="pack-item"><span class="pack-item-num">02</span><div><b>일회용 베개커버</b><span>세탁과 교체 부담을 줄입니다</span></div></li>
+                        <li class="pack-item"><span class="pack-item-num">03</span><div><b>일회용 페이스타올</b><span>세안 후 매번 새것으로</span></div></li>
+                        <li class="pack-item"><span class="pack-item-num">04</span><div><b>세안용 헤어밴드</b><span>세안과 보습 때 머리카락이 닿지 않게</span></div></li>
+                        <li class="pack-item"><span class="pack-item-num">05</span><div><b>폰·손 소독티슈</b><span>귀가 후 루틴에 포함</span></div></li>
+                    </ul>
+                </details>
+                <details class="pack-drop">
+                    <summary><span><span class="pack-drop-title">스킨케어 4가지</span><span class="pack-drop-sub">기본 제품 · 마스크팩 · 슬리핑팩 · 여드름 패치</span></span></summary>
+                    <ul class="pack-list">
+                        <li class="pack-item"><span class="pack-item-num">06</span><div><b>세안·보습·선크림 기본 제품</b><span>피부 타입과 고민에 맞춰 달라집니다</span></div></li>
+                        <li class="pack-item"><span class="pack-item-num">07</span><div><b>히알루론산 마스크팩 1박스</b><span>4주 루틴에 맞춰 쓰는 분량, 피부 타입에 맞는 제품</span></div></li>
+                        <li class="pack-item"><span class="pack-item-num">08</span><div><b>입술 슬리핑팩</b><span>자기 전 루틴에 포함</span></div></li>
+                        <li class="pack-item"><span class="pack-item-num">09</span><div><b>여드름 패치</b><span>트러블을 짜고 싶을 때, 짜는 대신 붙이는 용도</span></div></li>
+                    </ul>
+                </details>
+            </div>
+
+            <p class="pack-types-title">피부 타입에 따라 3가지로 구성합니다</p>
+            <div class="pack-types">
+                <span class="how-beyond-tag">건성·민감</span>
+                <span class="how-beyond-tag">지성·트러블</span>
+                <span class="how-beyond-tag">복합</span>
+            </div>
+            <p class="pack-types-note">타입을 모르셔도 괜찮습니다. 앱에서 질문으로 함께 알아봅니다.</p>
+
+            <p class="pack-foot"><strong>1기는 10명 안팎</strong>부터 시작하고, 스타터팩과 앱을 함께 제공합니다.<br>구성과 가격은 예약판매 오픈 때 공개합니다.</p>
+            <a href="#beta-section" class="hero-cta" data-pack-cta>예약판매 알림 신청</a>
+        </div>
+    </div>
+
     <button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="맨 위로">↑</button>
-    <a href="https://myro-official.github.io/myro/app.html" class="floating-start-cta">시작하기 <span>→</span></a>
+    <a href="#beta-section" class="floating-start-cta hide">예약판매 알림 신청 <span>→</span></a>
 
     <footer>
         <div class="footer-content">
@@ -1633,10 +2030,19 @@
 
         const floatingStartCta = document.querySelector('.floating-start-cta');
         const finalStartCta = document.getElementById('final-start-cta');
-        if (floatingStartCta && finalStartCta) {
+        const heroSection = document.querySelector('.hero');
+        if (floatingStartCta && finalStartCta && heroSection) {
+            const inView = { hero: true, final: false };
+            const syncFloating = () => floatingStartCta.classList.toggle('hide', inView.hero || inView.final);
             new IntersectionObserver((entries) => {
-                entries.forEach(entry => floatingStartCta.classList.toggle('hide', entry.isIntersecting));
+                entries.forEach(entry => { inView.hero = entry.isIntersecting; });
+                syncFloating();
+            }, { threshold: 0.35 }).observe(heroSection);
+            new IntersectionObserver((entries) => {
+                entries.forEach(entry => { inView.final = entry.isIntersecting; });
+                syncFloating();
             }, { threshold: 0.1 }).observe(finalStartCta);
+            syncFloating();
         }
 
         let currentStyle = 'MUSCLE'; // 기본값
@@ -1780,6 +2186,101 @@
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') closeNotice();
         });
+
+        // ── 스타터팩 팝업: 배경 블러, 스크롤 잠금(위치 복원), ESC/바깥 클릭/× 로 닫기
+        (function () {
+            const modal = document.getElementById('packModal');
+            const panel = document.getElementById('packModalPanel');
+            const closeBtn = document.getElementById('packModalClose');
+            if (!modal || !panel) return;
+            let savedY = 0, trigger = null;
+
+            function openPack(t) {
+                if (modal.classList.contains('open')) return;
+                trigger = t || null;
+                savedY = window.scrollY || window.pageYOffset || 0;
+                document.body.style.position = 'fixed';
+                document.body.style.top = (-savedY) + 'px';
+                document.body.style.left = '0';
+                document.body.style.right = '0';
+                modal.classList.add('open');
+                modal.setAttribute('aria-hidden', 'false');
+                panel.scrollTop = 0;
+                closeBtn.focus({ preventScroll: true });
+            }
+            function closePack(afterScrollTo) {
+                if (!modal.classList.contains('open')) return;
+                modal.classList.remove('open');
+                modal.setAttribute('aria-hidden', 'true');
+                document.body.style.position = '';
+                document.body.style.top = '';
+                document.body.style.left = '';
+                document.body.style.right = '';
+                window.scrollTo({ top: savedY, left: 0, behavior: 'instant' });
+                if (afterScrollTo) {
+                    const el = document.querySelector(afterScrollTo);
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                } else if (trigger && trigger.focus) {
+                    trigger.focus({ preventScroll: true });
+                }
+            }
+            document.querySelectorAll('[data-open-pack]').forEach(function (b) {
+                b.addEventListener('click', function () { openPack(b); });
+            });
+            closeBtn.addEventListener('click', function () { closePack(); });
+            modal.addEventListener('click', function (e) { if (e.target === modal) closePack(); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePack(); });
+            modal.querySelectorAll('[data-pack-cta]').forEach(function (a) {
+                a.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    closePack(a.getAttribute('href'));
+                });
+            });
+        })();
+
+        // ── 이야기 고정(Pin) 장면: 스크롤하면 data-step 순서대로 하나씩 나타나고, 배경 사진은 장면과 함께 들어와 글이 나타나는 동안 고정 (MixR About 방식)
+        (function () {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var wraps = Array.prototype.slice.call(document.querySelectorAll('.story-pin'));
+            if (!wraps.length) return;
+            var clamp01 = function (v) { return Math.min(1, Math.max(0, v)); };
+            var scenes = wraps.map(function (w) {
+                var stage = w.querySelector('.story-pin-stage');
+                var steps = Number(w.dataset.steps), sv = Number(w.dataset.stepVh), hv = Number(w.dataset.holdVh);
+                w.style.setProperty('--pin-extra', String(steps * sv + hv));
+                w.classList.add('is-pinned');
+                return { wrap: w, stage: stage, bg: w.querySelector('.story-pin-bg'), sv: sv, lead: Number(w.dataset.leadVh || 0),
+                         els: Array.prototype.slice.call(stage.querySelectorAll('[data-step]')) };
+            });
+            var raf = 0, lastWidth = window.innerWidth;
+            function run() {
+                raf = 0;
+                // 읽기: 위치/높이만 먼저 모두 읽음
+                var jobs = scenes.map(function (sc) {
+                    var unit = sc.stage.clientHeight / 100;
+                    var top = sc.wrap.getBoundingClientRect().top;
+                    return { sc: sc, unit: unit, top: top, total: sc.wrap.clientHeight - sc.stage.clientHeight,
+                             scrolled: -top + sc.lead * unit };
+                });
+                // 쓰기: 스타일은 한꺼번에 적용
+                jobs.forEach(function (j) {
+                    j.sc.els.forEach(function (el) {
+                        var i = Number(el.dataset.step);
+                        var a = clamp01((j.scrolled - i * j.sc.sv * j.unit) / (j.sc.sv * j.unit * 0.9));
+                        el.style.opacity = String(a);
+                        el.style.transform = 'translate3d(0,' + ((1 - a) * 26) + 'px,0)';
+                        el.style.pointerEvents = a > 0.6 ? '' : 'none';
+                    });
+                });
+            }
+            function schedule() { if (!raf) raf = requestAnimationFrame(run); }
+            window.addEventListener('scroll', schedule, { passive: true });
+            window.addEventListener('resize', function () {
+                if (window.innerWidth === lastWidth) return;
+                lastWidth = window.innerWidth; schedule();
+            });
+            run();
+        })();
     </script>
 </body>
 </html>
