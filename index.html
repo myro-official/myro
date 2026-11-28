@@ -2592,8 +2592,13 @@ nav.mock-hide{transform:translateY(-100%)}
       const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:3000' : 'https://api.bemyro.com';
       // 유입 경로: 링크 꼬리표 ?r=reel01 (없으면 utm, 인스타 앱이면 ig, 그 외 direct/web). 새 꼬리표로 오면 바꾸고, 아니면 처음 경로를 유지한다
       const REF_KEY = 'myro_ref';
-      const ref = (() => {
-        const q = new URLSearchParams(location.search), clean = v => (v || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
+      // 내 기기 표시: ?me=1 로 한 번 열면 이 브라우저는 방문을 세지 않고, 신청은 'me'로 남긴다(?me=0 으로 해제)
+      const qs = new URLSearchParams(location.search);
+      if (qs.get('me') === '1') localStorage.setItem('myro_me', '1');
+      if (qs.get('me') === '0') localStorage.removeItem('myro_me');
+      const isMe = localStorage.getItem('myro_me') === '1';
+      const ref = isMe ? 'me' : (() => {
+        const q = qs, clean = v => (v || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
         const tagged = clean(q.get('r') || q.get('utm_content') || q.get('utm_campaign'));
         if (tagged) { localStorage.setItem(REF_KEY, tagged); return tagged; }
         const kept = localStorage.getItem(REF_KEY); if (kept) return kept;
@@ -2601,7 +2606,7 @@ nav.mock-hide{transform:translateY(-100%)}
         const v = ig ? 'ig' : document.referrer && !document.referrer.includes(location.host) ? 'web' : 'direct';
         localStorage.setItem(REF_KEY, v); return v;
       })();
-      if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !sessionStorage.getItem('myro_visit')) { // 탭 하나당 방문 1회 (로컬 테스트는 세지 않음)
+      if (!isMe && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !sessionStorage.getItem('myro_visit')) { // 탭 하나당 방문 1회 (로컬 테스트는 세지 않음)
         sessionStorage.setItem('myro_visit', '1');
         fetch(`${API}/api/visit`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref }), keepalive: true }).catch(() => {});
       }
