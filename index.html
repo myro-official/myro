@@ -3,14 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>MYRO — Make Yourself, Reflect On</title>
-    <meta property="og:title" content="MYRO — 남자의 자기관리 코치">
-    <meta property="og:description" content="고민을 말하면, 루틴이 설계됩니다. AI 얼굴 분석 기반 맞춤 자기관리 코치 MYRO.">
-    <meta property="og:image" content="https://bemyro.com/og-image.png">
+    <title>MYRO · 피부 고민 있는 남자를 위한 4주 루틴</title>
+    <meta name="description" content="무엇을 해야 할지 몰라 멈췄던 관리, 이번엔 끝까지. 무료 피부 분석과 4주 루틴으로 시작하세요.">
+    <meta property="og:site_name" content="MYRO">
+    <meta property="og:title" content="MYRO · 피부 고민 있는 남자를 위한 4주 루틴">
+    <meta property="og:description" content="무엇을 해야 할지 몰라 멈췄던 관리, 이번엔 끝까지. 무료 피부 분석과 4주 루틴으로 시작하세요.">
+    <meta property="og:image" content="https://bemyro.com/og-image-v2.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:url" content="https://bemyro.com/">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://bemyro.com/og-image.png">
+    <meta name="twitter:title" content="MYRO · 피부 고민 있는 남자를 위한 4주 루틴">
+    <meta name="twitter:description" content="무엇을 해야 할지 몰라 멈췄던 관리, 이번엔 끝까지. 무료 피부 분석과 4주 루틴으로 시작하세요.">
+    <meta name="twitter:image" content="https://bemyro.com/og-image-v2.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Inter:wght@100..900&family=Bebas+Neue&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -2592,8 +2598,13 @@ nav.mock-hide{transform:translateY(-100%)}
       const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:3000' : 'https://api.bemyro.com';
       // 유입 경로: 링크 꼬리표 ?r=reel01 (없으면 utm, 인스타 앱이면 ig, 그 외 direct/web). 새 꼬리표로 오면 바꾸고, 아니면 처음 경로를 유지한다
       const REF_KEY = 'myro_ref';
-      const ref = (() => {
-        const q = new URLSearchParams(location.search), clean = v => (v || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
+      // 내 기기 표시: ?me=1 로 한 번 열면 이 브라우저는 방문을 세지 않고, 신청은 'me'로 남긴다(?me=0 으로 해제)
+      const qs = new URLSearchParams(location.search);
+      if (qs.get('me') === '1') localStorage.setItem('myro_me', '1');
+      if (qs.get('me') === '0') localStorage.removeItem('myro_me');
+      const isMe = localStorage.getItem('myro_me') === '1';
+      const ref = isMe ? 'me' : (() => {
+        const q = qs, clean = v => (v || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
         const tagged = clean(q.get('r') || q.get('utm_content') || q.get('utm_campaign'));
         if (tagged) { localStorage.setItem(REF_KEY, tagged); return tagged; }
         const kept = localStorage.getItem(REF_KEY); if (kept) return kept;
@@ -2601,7 +2612,7 @@ nav.mock-hide{transform:translateY(-100%)}
         const v = ig ? 'ig' : document.referrer && !document.referrer.includes(location.host) ? 'web' : 'direct';
         localStorage.setItem(REF_KEY, v); return v;
       })();
-      if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !sessionStorage.getItem('myro_visit')) { // 탭 하나당 방문 1회 (로컬 테스트는 세지 않음)
+      if (!isMe && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !sessionStorage.getItem('myro_visit')) { // 탭 하나당 방문 1회 (로컬 테스트는 세지 않음)
         sessionStorage.setItem('myro_visit', '1');
         fetch(`${API}/api/visit`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ref }), keepalive: true }).catch(() => {});
       }
@@ -3888,6 +3899,29 @@ show(0);
 (() => { const m = document.getElementById('heroMirror'); if (!m) return;
   let raf = 0; const upd = () => { raf = 0; const p = Math.min(1, Math.max(0, scrollY / (innerHeight * .35))); m.style.setProperty('--p', p.toFixed(3)); m.classList.toggle('moving', p > 0.01); };
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true }); upd(); })();
+</script>
+<script>
+// 페이지 안 이동(#섹션): 부드럽게 이동한 뒤 멈추면 목표 위치를 다시 재서 맞춘다.
+// 스토리 고정(pin) 구간과 폰 주소창 접힘 때문에 이동 중 목표가 밀려 목업 중간까지 지나치는 문제를 막는다
+(() => {
+  const goTo = el => {
+    const target = () => el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+    scrollTo({ top: target(), behavior: 'smooth' });
+    let last = -1, n = 0;
+    const settle = () => {
+      if (Math.abs(scrollY - last) < 1) { const t = target(); if (Math.abs(scrollY - t) > 4) scrollTo({ top: t, behavior: 'instant' }); return; }
+      last = scrollY; if (++n < 60) setTimeout(settle, 100);
+    };
+    setTimeout(settle, 200);
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.hasAttribute('data-presale') || a.hasAttribute('data-pack-cta')) return;
+    const id = a.getAttribute('href').slice(1), el = id && document.getElementById(id);
+    if (!el || getComputedStyle(el).display === 'none') return;
+    e.preventDefault(); goTo(el); history.replaceState(null, '', '#' + id);
+  });
+})();
 </script>
 </body>
 </html>
