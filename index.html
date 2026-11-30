@@ -433,9 +433,9 @@
         .how-hero { padding: clamp(8rem, 18vw, 13rem) 1.5rem clamp(4rem, 10vw, 7rem); }
         .how-wrap { position: relative; isolation: isolate; }
         .how-wrap .how-hero, .how-wrap #preview-section { background: transparent !important; }
-        .how-bgfix { position: absolute; left: 0; right: 0; top: 0; height: var(--bgh, 100%); z-index: -1; pointer-events: none; }
+        .how-bgfix { position: absolute; left: 0; right: 0; top: 0; height: var(--bgh, 100%); z-index: -1; pointer-events: none; clip: rect(0, auto, auto, 0); clip-path: inset(0); }
         .how-bgfix::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #050a14 0, rgba(5,10,20,.35) 280px, rgba(5,10,20,.25) 50%, rgba(5,10,20,.55) calc(100% - 260px), #050a14 100%); }
-        .how-bgfix > div { position: sticky; top: 0; height: 100vh; height: 100svh; background: url('how-bg-dark.jpg') center 35% / cover no-repeat; } /* 흑백·어둡게는 이미지에 미리 적용(스크롤 중 필터 재계산 방지) */
+        .how-bgfix > div { position: fixed; left: 0; right: 0; top: 0; height: 100vh; height: 100lvh; background: url('how-bg-dark.jpg') center 35% / cover no-repeat; transform: translateZ(0); } /* sticky 대신 fixed+clip: 폰에서 배경이 스크롤을 따라 툭툭 끊기지 않게 */ /* 흑백·어둡게는 이미지에 미리 적용(스크롤 중 필터 재계산 방지) */
         .how-hero .container { position: relative; z-index: 2; }
         .chugumi-title {
             font-family: 'Bebas Neue', sans-serif;
@@ -3425,10 +3425,10 @@ nav.mock-hide{transform:translateY(-100%)}
             }
         });
 
-        window.addEventListener('scroll', () => {
-            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
-            document.getElementById('topBtn').classList.toggle('visible', window.scrollY > 400);
-        });
+        (() => { const nb = document.getElementById('navbar'), tb = document.getElementById('topBtn'); let raf = 0, a = null, b = null;
+            const upd = () => { raf = 0; const y = window.scrollY, na = y > 50, nb2 = y > 400;
+                if (na !== a) { a = na; nb.classList.toggle('scrolled', na); } if (nb2 !== b) { b = nb2; tb.classList.toggle('visible', nb2); } };
+            window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true }); upd(); })();
 
         const floatingStartCta = document.querySelector('.floating-start-cta');
         const finalStartCta = document.getElementById('final-start-cta');
@@ -3674,17 +3674,22 @@ nav.mock-hide{transform:translateY(-100%)}
             function run() {
                 raf = 0;
                 // 읽기: 위치/높이만 먼저 모두 읽음
+                var vh = window.innerHeight;
                 var jobs = scenes.map(function (sc) {
+                    var r = sc.wrap.getBoundingClientRect();
+                    if (r.top > vh * 1.5 || r.bottom < -vh * 0.5) return null; // 화면에서 먼 장면은 건너뜀
                     var unit = sc.stage.clientHeight / 100;
-                    var top = sc.wrap.getBoundingClientRect().top;
+                    var top = r.top;
                     return { sc: sc, unit: unit, top: top, total: sc.wrap.clientHeight - sc.stage.clientHeight,
                              scrolled: -top + sc.lead * unit };
                 });
                 // 쓰기: 스타일은 한꺼번에 적용
                 jobs.forEach(function (j) {
+                    if (!j) return;
                     j.sc.els.forEach(function (el) {
                         var i = Number(el.dataset.step);
-                        var a = clamp01((j.scrolled - i * j.sc.sv * j.unit) / (j.sc.sv * j.unit * 0.9));
+                        var a = Math.round(clamp01((j.scrolled - i * j.sc.sv * j.unit) / (j.sc.sv * j.unit * 0.9)) * 1000) / 1000;
+                        if (el._a === a) return; el._a = a;
                         el.style.opacity = String(a);
                         el.style.transform = 'translate3d(0,' + ((1 - a) * 26) + 'px,0)';
                         el.style.pointerEvents = a > 0.6 ? '' : 'none';
@@ -3845,7 +3850,7 @@ function show(i){
  $('#gnum').textContent=String(i).padStart(2,'0');$('#gtot').textContent=String(F.length).padStart(2,'0');$('#gbar').style.width=(i/F.length*100)+'%';
  $('#preview-section .guide').classList.toggle('went',i>0);$('#ghint').innerHTML=(i===S.length-1?`<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>${F.length}가지를 모두 보셨습니다`:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>화면 속 버튼을 눌러 하나씩 넘겨 보세요');
 }
-$('#next').onclick=()=>show(cur===S.length-1?0:cur+1);$('#prev').onclick=()=>show(cur-1);
+$('#next').onclick=()=>{show(cur===S.length-1?0:cur+1);setTimeout(()=>window.__howFit&&window.__howFit(),260)};$('#prev').onclick=()=>{show(cur-1);setTimeout(()=>window.__howFit&&window.__howFit(),260)};
 let seen=false;
 let cvT=[];function playCover(){cvT.forEach(clearTimeout);cvT=[];const rows=$$('.cover .cq'),it=$('.cv-intro'),hd=$('.cv-head');if(!it)return;rows.forEach(r=>r.classList.remove('in'));it.classList.remove('out');hd.classList.remove('in');
  cvT.push(setTimeout(()=>{it.classList.add('out');hd.classList.add('in')},1000));rows.forEach((r,i)=>cvT.push(setTimeout(()=>r.classList.add('in'),1450+i*75)))}
@@ -3858,7 +3863,7 @@ show(0);
 <script>
 (function(){const w=document.querySelector('.how-wrap');if(!w)return;const b=w.querySelector('.how-bgfix'),g=w.querySelector('#preview-section .grid');
  const fit=()=>{const h=g.getBoundingClientRect().bottom-w.getBoundingClientRect().top+40;b.style.setProperty('--bgh',Math.round(h)+'px')};
- fit();addEventListener('load',fit);addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);})();
+ let lw=innerWidth;fit();addEventListener('load',fit);addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;fit()}});document.fonts&&document.fonts.ready.then(fit);window.__howFit=fit;})();
 </script>
 <script>
 (function(){const st=document.querySelector('.st');if(!st)return;const li=[...st.children];let raf=0;
@@ -3867,7 +3872,7 @@ show(0);
  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f();})();
 </script>
 <script>
-(function(){const st=document.querySelector('#preview-section .st');if(st){let done=false;const chk=()=>{const p=parseFloat(st.style.getPropertyValue('--p')||0);if(p>=.97&&!done){done=true;st.classList.remove('done');void st.offsetWidth;st.classList.add('done')}else if(p<.85&&done){done=false;st.classList.remove('done')}};addEventListener('scroll',()=>requestAnimationFrame(chk),{passive:true})}
+(function(){const st=document.querySelector('#preview-section .st');if(st){let done=false;const chk=()=>{const p=parseFloat(st.style.getPropertyValue('--p')||0);if(p>=.97&&!done){done=true;st.classList.remove('done');void st.offsetWidth;st.classList.add('done')}else if(p<.85&&done){done=false;st.classList.remove('done')}};let cr=0;addEventListener('scroll',()=>{if(!cr)cr=requestAnimationFrame(()=>{cr=0;chk()})},{passive:true})}
  const c=document.querySelector('#preview-section .care');if(c){new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){c.classList.add('in')}else if(e.intersectionRatio===0){c.classList.remove('in')}}),{threshold:[0,.35]}).observe(c)}})();
 </script>
 <script>
@@ -3896,10 +3901,13 @@ show(0);
 (() => { const ph = document.getElementById('phone'), nav = document.getElementById('navbar'), end = document.querySelector('#preview-section .care'); if (!ph || !nav || !end) return;
   const mq = matchMedia('(max-width:860px)');
   const fl = [document.querySelector('.floating-start-cta'), document.getElementById('topBtn')].filter(Boolean); // 플로팅 버튼도 같이 숨긴다
-  const upd = () => { const p = ph.getBoundingClientRect(), H = innerHeight;
+  let raf = 0, last = null;
+  const upd = () => { raf = 0; const p = ph.getBoundingClientRect(), H = innerHeight;
     const on = mq.matches && p.top < H * .35 && p.bottom > H * .3 && end.getBoundingClientRect().top > H * .92;
+    if (on === last) return; last = on;
     nav.classList.toggle('mock-hide', on); fl.forEach(b => b.classList.toggle('mock-off', on)); };
-  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd(); })();
+  const req = () => { if (!raf) raf = requestAnimationFrame(upd); };
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); upd(); })();
 </script>
 <script>
 // 히어로 거울 버튼: 첫 화면에서 내린 만큼(0~1) 문을 열고 흐리게
@@ -3911,15 +3919,24 @@ show(0);
 // 페이지 안 이동(#섹션): 부드럽게 이동한 뒤 멈추면 목표 위치를 다시 재서 맞춘다.
 // 스토리 고정(pin) 구간과 폰 주소창 접힘 때문에 이동 중 목표가 밀려 목업 중간까지 지나치는 문제를 막는다
 (() => {
+  let anim = 0; const html = document.documentElement;
+  const stopAnim = () => { if (anim) { cancelAnimationFrame(anim); anim = 0; html.style.scrollBehavior = ''; } };
+  ['touchstart', 'wheel', 'keydown'].forEach(t => addEventListener(t, stopAnim, { passive: true }));
   const goTo = el => {
-    const target = () => el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
-    scrollTo({ top: target(), behavior: 'smooth' });
-    let last = -1, n = 0;
-    const settle = () => {
-      if (Math.abs(scrollY - last) < 1) { const t = target(); if (Math.abs(scrollY - t) > 4) scrollTo({ top: t, behavior: 'instant' }); return; }
-      last = scrollY; if (++n < 60) setTimeout(settle, 100);
+    stopAnim();
+    const target = () => Math.min(document.documentElement.scrollHeight - innerHeight, el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0));
+    const y0 = scrollY, dist0 = Math.abs(target() - y0);
+    const dur = Math.min(1400, Math.max(650, dist0 * 0.45));
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    html.style.scrollBehavior = 'auto';
+    let t0 = 0;
+    const step = now => {
+      if (!t0) t0 = now;
+      const k = Math.min(1, (now - t0) / dur), t = target(); // 목표가 움직여도 매 프레임 따라감
+      window.scrollTo(0, y0 + (t - y0) * ease(k));
+      if (k < 1) anim = requestAnimationFrame(step); else { anim = 0; html.style.scrollBehavior = ''; }
     };
-    setTimeout(settle, 200);
+    anim = requestAnimationFrame(step);
   };
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
