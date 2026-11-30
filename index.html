@@ -3855,7 +3855,7 @@ $('#next').onclick=()=>{show(cur===S.length-1?0:cur+1);setTimeout(()=>window.__h
 let seen=false;
 let cvT=[];function playCover(){cvT.forEach(clearTimeout);cvT=[];const rows=$$('.cover .cq'),it=$('.cv-intro'),hd=$('.cv-head');if(!it)return;rows.forEach(r=>r.classList.remove('in'));it.classList.remove('out');hd.classList.remove('in');
  cvT.push(setTimeout(()=>{it.classList.add('out');hd.classList.add('in')},1000));rows.forEach((r,i)=>cvT.push(setTimeout(()=>r.classList.add('in'),1450+i*75)))}
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen){seen=true;if(cur===0)setTimeout(playCover,250)}}),{threshold:.6}).observe($('#phone'));
+new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>=.6){if(!seen){seen=true;if(cur===0)setTimeout(playCover,250)}}else if(e.intersectionRatio===0){seen=false}}),{threshold:[0,.6]}).observe($('#phone')); // 화면 밖으로 완전히 나갔다 다시 들어오면(표지일 때) 첫 화면 애니메이션을 다시 재생
 show(0);
 
 
