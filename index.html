@@ -171,7 +171,7 @@
             box-shadow: 0 4px 14px rgba(0,0,0,0.18);
             transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
         }
-        .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.24); }
+        @media (hover: hover) { .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.24); } } /* 폰에서 첫 탭이 hover로만 처리되지 않게 */
         .hero-headline { font-size: clamp(1.15rem, 5vw, 2rem); font-weight: 600; line-height: 1.5; letter-spacing: -0.02em; color: var(--text-primary); text-shadow: 0 2px 10px rgba(0,0,0,0.5); margin-bottom: 1.2rem; word-break: keep-all; }
         .hero-copy-line { margin-bottom: 0.9rem; line-height: 1.7; word-break: keep-all; color: rgba(255,255,255,0.95); font-size: clamp(1rem, 4vw, 1.3rem); font-weight: 400; }
         .hero-sub { font-size: clamp(0.85rem, 3.4vw, 1.02rem); font-weight: 400; line-height: 1.8; color: rgba(255,255,255,0.72); letter-spacing: 0.02em; text-shadow: 0 2px 10px rgba(0,0,0,0.5); margin-bottom: 3rem; word-break: keep-all; }
@@ -368,6 +368,10 @@
             .story-pin.is-pinned:not(.story-pin--turn) .story-pin-stage,
             .story-pin--photo.is-pinned:not(.story-pin--turn) .story-pin-stage { padding-bottom: 9rem; }
             .scroll-cue--story { bottom: 4.6rem; }
+            /* 사진 장면은 안내를 글 아래 흐름으로 옮겨 본문과 일정한 간격을 둔다 */
+            .story-pin--photo.is-pinned .story-pin-stage { padding-bottom: 2.5rem; }
+            .story-pin--photo .scroll-cue--story { position: relative; left: auto; bottom: auto; transform: none; order: 3; margin: 3.2rem auto 0; flex: none; }
+            .story-pin--photo .story-pin-text { order: 2; }
         }
         .hero-brandtop { margin-bottom: 1.2rem; }
         .hero-brandtop .hero-mark { margin: 0 auto; }
@@ -1946,7 +1950,7 @@ nav.mock-hide{transform:translateY(-100%)}
             <h2 class="chugumi-title reveal">My Story</h2>
             <p class="story-sub reveal">MYRO를 만든 이유</p>
 
-            <div class="story-pin story-pin--photo story-pin--pair" data-steps="2" data-step-vh="14" data-hold-vh="34" data-lead-vh="26">
+            <div class="story-pin story-pin--photo story-pin--pair" data-steps="2" data-step-vh="12" data-hold-vh="24" data-lead-vh="26">
                 <div class="story-pin-stage">
                     <div class="scroll-cue scroll-cue--story" aria-hidden="true"><span>아래로 스크롤</span></div>
                     <div class="story-pin-bg story-pin-bg--pair">
@@ -1963,7 +1967,7 @@ nav.mock-hide{transform:translateY(-100%)}
                 </div>
             </div>
 
-            <div class="story-pin story-pin--photo" data-steps="1" data-step-vh="14" data-hold-vh="40" data-lead-vh="26">
+            <div class="story-pin story-pin--photo" data-steps="1" data-step-vh="12" data-hold-vh="28" data-lead-vh="26">
                 <div class="story-pin-stage">
                     <div class="scroll-cue scroll-cue--story" aria-hidden="true"><span>아래로 스크롤</span></div>
                     <div class="story-pin-bg " aria-hidden="true">
@@ -1975,7 +1979,7 @@ nav.mock-hide{transform:translateY(-100%)}
                 </div>
             </div>
 
-            <div class="story-pin story-pin--photo story-pin--flip" data-steps="1" data-step-vh="14" data-hold-vh="40" data-lead-vh="26">
+            <div class="story-pin story-pin--photo story-pin--flip" data-steps="1" data-step-vh="12" data-hold-vh="28" data-lead-vh="26">
                 <div class="story-pin-stage">
                     <div class="scroll-cue scroll-cue--story" aria-hidden="true"><span>아래로 스크롤</span></div>
                     <div class="story-pin-bg " aria-hidden="true">
@@ -1987,7 +1991,7 @@ nav.mock-hide{transform:translateY(-100%)}
                 </div>
             </div>
 
-            <div class="story-pin story-pin--center story-pin--props" data-steps="5" data-step-vh="14" data-hold-vh="30" data-lead-vh="26">
+            <div class="story-pin story-pin--center story-pin--props" data-steps="5" data-step-vh="12" data-hold-vh="21" data-lead-vh="26">
                 <div class="story-pin-stage">
                     <div class="story-pin-bg story-pin-bg--full" aria-hidden="true">
                         <img src="story-bg-towel.jpg" alt="" loading="lazy" decoding="async">
@@ -2005,7 +2009,7 @@ nav.mock-hide{transform:translateY(-100%)}
                 </div>
             </div>
 
-            <div class="story-pin story-pin--photo" data-steps="1" data-step-vh="14" data-hold-vh="40" data-lead-vh="26">
+            <div class="story-pin story-pin--photo" data-steps="1" data-step-vh="12" data-hold-vh="28" data-lead-vh="26">
                 <div class="story-pin-stage">
                     <div class="scroll-cue scroll-cue--story" aria-hidden="true"><span>아래로 스크롤</span></div>
                     <div class="story-pin-bg story-pin-bg--bright" aria-hidden="true">
@@ -2017,7 +2021,7 @@ nav.mock-hide{transform:translateY(-100%)}
                 </div>
             </div>
 
-            <div class="story-pin story-pin--turn story-pin--center" data-steps="4" data-step-vh="14" data-hold-vh="12" data-lead-vh="26">
+            <div class="story-pin story-pin--turn story-pin--center" data-steps="4" data-step-vh="12" data-hold-vh="8" data-lead-vh="26">
                 <div class="story-pin-stage">
                     <div class="story-pin-text">
                         <p class="story-turn" data-step="0">저는 그 시간을 지나왔지만,</p>
@@ -3693,7 +3697,7 @@ nav.mock-hide{transform:translateY(-100%)}
                         if (el._a === a) return; el._a = a;
                         el.style.opacity = String(a);
                         el.style.transform = 'translate3d(0,' + ((1 - a) * 26) + 'px,0)';
-                        el.style.pointerEvents = a > 0.6 ? '' : 'none';
+                        el.style.pointerEvents = a > 0.05 ? '' : 'none'; // 보이기 시작하면 바로 누를 수 있게 (반투명일 때 눌러도 반응 없던 문제)
                     });
                 });
             }
