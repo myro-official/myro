@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<script>(function(){var d=document.documentElement,w=0;function s(){if(innerWidth===w)return;w=innerWidth;d.style.setProperty('--vh0',(innerHeight/100)+'px')}s();addEventListener('resize',s);addEventListener('orientationchange',function(){w=0;setTimeout(s,300)})})();</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <script>/* 화면 높이 고정값(--vh0): viewport meta 뒤에서 재야 폰 폭 기준으로 잰다. 가로 폭이 바뀔 때만 다시 잼 */(function(){var d=document.documentElement,w=0;function s(){var iw=d.clientWidth||innerWidth;if(iw===w)return;w=iw;d.style.setProperty('--vh0',(innerHeight/100)+'px')}s();addEventListener('DOMContentLoaded',s);addEventListener('resize',s);addEventListener('orientationchange',function(){w=0;setTimeout(s,300)})})();</script>
     <title>MYRO · 피부 고민 있는 남자를 위한 4주 루틴</title>
     <meta name="description" content="무엇을 해야 할지 몰라 멈췄던 관리, 이번엔 끝까지. 무료 피부 분석과 4주 루틴으로 시작하세요.">
     <meta property="og:site_name" content="MYRO">
