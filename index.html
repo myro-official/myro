@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<script>(function(){var d=document.documentElement,w=0;function s(){if(innerWidth===w)return;w=innerWidth;d.style.setProperty('--vh0',(innerHeight/100)+'px')}s();addEventListener('resize',s);addEventListener('orientationchange',function(){w=0;setTimeout(s,300)})})();</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>MYRO · 피부 고민 있는 남자를 위한 4주 루틴</title>
@@ -134,7 +135,7 @@
 
         /* Hero */
         .hero {
-            min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column;
+            min-height: 100vh; min-height: calc(var(--vh0) * 100); display: flex; flex-direction: column;
             align-items: center; justify-content: center;
             position: relative; overflow: hidden;
             padding-top: 4.5rem; padding-bottom: 11rem;
@@ -192,15 +193,15 @@
         .story-sign { font-family: 'Outfit', sans-serif; font-size: 0.85rem; letter-spacing: 0.08em; color: var(--text-muted); margin-top: 2.4rem; }
         /* ── 이야기: 스크롤하면 하나씩 나타나는 고정(Pin) 장면 (MixR About 방식) ── */
         .story-pin { position: relative; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
-        .story-pin.is-pinned { height: calc(100vh + var(--pin-extra) * 1vh); height: calc(100svh + var(--pin-extra) * 1svh); }
+        .story-pin.is-pinned { height: calc(100vh + var(--pin-extra) * 1vh); height: calc(var(--vh0) * (100 + var(--pin-extra))); } /* 화면 높이는 처음 잰 값으로 고정: 인앱 주소 바가 접혀도 아래 내용이 밀리지 않게 */
         .story-pin-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; text-align: center; padding: 4rem 0; }
-        .story-pin.is-pinned .story-pin-stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 4.5rem 0 3rem; }
+        .story-pin.is-pinned .story-pin-stage { position: sticky; top: 0; height: 100vh; height: calc(var(--vh0) * 100); padding: 4.5rem 0 3rem; }
         .story-pin.is-pinned [data-step] { opacity: 0; will-change: opacity, transform; }
         .story-pin .story-beat { margin: 0 auto; }
         .story-pin .story-turn { margin: 0 auto; }
-        .story-pin .story-photos { margin: 0 auto; max-width: min(560px, 70vh); max-width: min(560px, 70svh); width: 100%; }
-        .story-pin .story-photos-single { max-width: min(300px, 34svh); }
-        .story-pin .story-photos-45 { max-width: min(300px, 38svh); }
+        .story-pin .story-photos { margin: 0 auto; max-width: min(560px, 70vh); max-width: min(560px, calc(var(--vh0) * 70)); width: 100%; }
+        .story-pin .story-photos-single { max-width: min(300px, calc(var(--vh0) * 34)); }
+        .story-pin .story-photos-45 { max-width: min(300px, calc(var(--vh0) * 38)); }
         .story-pin .hero-cta { margin: 0 auto; }
         /* 배경 사진 + 왼쪽 정렬 (MixR About 방식) */
         .story-pin-stage { text-align: left; align-items: flex-start; }
@@ -226,7 +227,7 @@
                 linear-gradient(rgba(5,10,20,0.5), rgba(5,10,20,0) 22%, rgba(5,10,20,0) 78%, rgba(5,10,20,0.6)); }
         }
         /* 사진은 화면의 일부만 차지 (배경이지만 작게): 폰은 위쪽 60%, 넓은 화면은 오른쪽 46% */
-        .story-pin-bg { inset: 0 0 auto 0; height: 60vh; height: 60svh; }
+        .story-pin-bg { inset: 0 0 auto 0; height: 60vh; height: calc(var(--vh0) * 60); }
         .story-pin-bg--pair { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
         .story-pin-bg::after { background: linear-gradient(rgba(5,10,20,0.55) 0%, rgba(5,10,20,0) 22%, rgba(5,10,20,0) 52%, var(--bg-primary) 100%); }
         .story-pin-bg--bright::after { background: linear-gradient(rgba(5,10,20,0.55) 0%, rgba(5,10,20,0.2) 22%, rgba(5,10,20,0.15) 52%, var(--bg-primary) 100%); }
@@ -256,9 +257,9 @@
         /* 폰: 사진과 글을 한 덩어리로 붙여 세로 가운데에 (긴 화면에서도 사이가 벌어지지 않게) */
         @media (max-width: 899px) {
             .story-pin--photo.is-pinned .story-pin-stage { justify-content: center; padding: 4.5rem 1.8rem 2rem; gap: 0; }
-            .story-pin--photo .story-pin-bg { position: relative; inset: auto; flex: none; width: calc(100% + 3.6rem); margin: 0 -1.8rem; height: 50vh; height: 50svh;
+            .story-pin--photo .story-pin-bg { position: relative; inset: auto; flex: none; width: calc(100% + 3.6rem); margin: 0 -1.8rem; height: 50vh; height: calc(var(--vh0) * 50);
                 -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 60%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 60%, transparent 100%); }
-            .story-pin--photo .story-pin-bg--pair { height: 36vh; height: 36svh; padding: 0; }
+            .story-pin--photo .story-pin-bg--pair { height: 36vh; height: calc(var(--vh0) * 36); padding: 0; }
             .story-pin--photo .story-pin-text { margin-top: -2.2rem; }
         }
         /* 피부 사진 두 장: 가장자리 번짐 없이 또렷한 사각형 (다른 사진과 같은 얇은 테두리) */
@@ -285,7 +286,7 @@
         .story-pin--turn .hero-cta { margin-top: 1.8rem; }
         /* 제목과 첫 장면 사이 공백 줄이기: 첫 장면을 제목 쪽으로 당김 */
         .story-sub { margin-bottom: 0.5rem; }
-        .story-pin--pair { margin-top: -16vh; margin-top: -16svh; }
+        .story-pin--pair { margin-top: -16vh; margin-top: calc(var(--vh0) * -16); }
         /* 버튼과 고지 문구 사이 공백: 마지막 장면의 빈 아래쪽으로 고지를 끌어올림 */
         /* 넓은 화면: 왼쪽으로 사라지는 구간을 짧게(얼굴이 가려지지 않게), 야외 사진은 오른쪽으로 조금 이동 */
         @media (min-width: 900px) {
@@ -378,7 +379,7 @@
         .story-pin .story-list { margin-top: 1.6rem; color: rgba(255,255,255,0.82); }
         /* 컴퓨터: 첫 화면을 아래 기준으로 맞춤. 큰 MYRO는 위가 살짝 잘리고 버튼까지 한 화면에 보임 */
         @media (min-width: 900px) {
-            .hero { height: 100vh; height: 100svh; justify-content: flex-end; padding-top: 0; padding-bottom: 3rem; }
+            .hero { height: 100vh; height: calc(var(--vh0) * 100); justify-content: flex-end; padding-top: 0; padding-bottom: 3rem; }
         }
         /* 컴퓨터: 군대 사진 장면은 사진을 왼쪽, 글을 오른쪽에 */
         @media (min-width: 900px) {
@@ -392,14 +393,14 @@
         /* 소품 장면: 글이 한 단계 늘어 세로로 길어져서 간격을 줄이고, 스크롤 안내를 맨 아래로 */
         /* 소품 장면: 글과 사진을 화면 높이에 맞춰 키우고, 스크롤 안내는 글 아래에 */
         .story-pin--props .scroll-cue--flow { position: relative; left: auto; bottom: auto; transform: none; margin-top: 1rem; }
-        .story-pin.story-pin--props .story-beat { font-size: clamp(1.02rem, 2.3svh, 1.35rem); line-height: 1.7; }
-        .story-pin--props .story-prop { max-width: min(150px, 15.5svh); width: 27vw; }
+        .story-pin.story-pin--props .story-beat { font-size: clamp(1.02rem, calc(var(--vh0) * 2.3), 1.35rem); line-height: 1.7; }
+        .story-pin--props .story-prop { max-width: min(150px, calc(var(--vh0) * 15.5)); width: 27vw; }
         .story-pin--props .story-props { margin-top: 1.2rem; }
         .story-pin.story-pin--props .story-list { margin-top: 1.1rem; }
         .story-pin.is-pinned.story-pin--props .story-pin-stage { padding-top: 4.8rem; padding-bottom: 2rem; }
         @media (max-height: 760px) {
             .story-pin.story-pin--props .story-beat { font-size: 1rem; line-height: 1.55; }
-            .story-pin--props .story-prop { max-width: 11svh; }
+            .story-pin--props .story-prop { max-width: calc(var(--vh0) * 11); }
             .story-pin--props .story-props { margin-top: 0.7rem; }
             .story-pin.story-pin--props .story-list { margin-top: 0.7rem; }
             .story-pin--props .scroll-cue--flow { margin-top: 0.5rem; gap: 0.3rem; }
@@ -868,7 +869,7 @@
             position: relative;
             padding: clamp(5rem, 10vw, 8rem) 1.5rem;
             overflow: hidden;
-            min-height: 100vh; min-height: 100svh; /* 폰 주소창이 나타날 때 높이가 바뀌지 않게 */
+            min-height: 100vh; min-height: calc(var(--vh0) * 100); /* 폰 주소창이 나타날 때 높이가 바뀌지 않게 */
             display: flex;
             align-items: center;
             justify-content: center;
@@ -3919,24 +3920,19 @@ show(0);
 // 페이지 안 이동(#섹션): 부드럽게 이동한 뒤 멈추면 목표 위치를 다시 재서 맞춘다.
 // 스토리 고정(pin) 구간과 폰 주소창 접힘 때문에 이동 중 목표가 밀려 목업 중간까지 지나치는 문제를 막는다
 (() => {
-  let anim = 0; const html = document.documentElement;
-  const stopAnim = () => { if (anim) { cancelAnimationFrame(anim); anim = 0; html.style.scrollBehavior = ''; } };
-  ['touchstart', 'wheel', 'keydown'].forEach(t => addEventListener(t, stopAnim, { passive: true }));
+  // 화면 높이를 고정값(--vh0)으로 바꿔 이동 중 목표가 밀리지 않으므로, 브라우저 기본 부드러운 이동 한 번으로 간다
+  // (프레임마다 직접 스크롤하면 인스타 인앱에서 손을 대는 순간 원래 자리로 되돌아가는 문제가 있었음)
   const goTo = el => {
-    stopAnim();
-    const target = () => Math.min(document.documentElement.scrollHeight - innerHeight, el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0));
-    const y0 = scrollY, dist0 = Math.abs(target() - y0);
-    const dur = Math.min(1400, Math.max(650, dist0 * 0.45));
-    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    html.style.scrollBehavior = 'auto';
-    let t0 = 0;
-    const step = now => {
-      if (!t0) t0 = now;
-      const k = Math.min(1, (now - t0) / dur), t = target(); // 목표가 움직여도 매 프레임 따라감
-      window.scrollTo(0, y0 + (t - y0) * ease(k));
-      if (k < 1) anim = requestAnimationFrame(step); else { anim = 0; html.style.scrollBehavior = ''; }
+    // getBoundingClientRect는 .reveal 등장 효과의 translateY까지 포함해 목표를 지나치게 하므로 offsetTop으로 잰다
+    const absTop = e => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; };
+    const target = () => Math.min(document.documentElement.scrollHeight - innerHeight, absTop(el) - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0));
+    scrollTo({ top: target(), behavior: 'smooth' });
+    let last = -1, n = 0;
+    const settle = () => { // 멈춘 뒤 4px 넘게 어긋났을 때만 다시 부드럽게 맞춘다(툭 맞추지 않음)
+      if (Math.abs(scrollY - last) < 1) { const t = target(); if (Math.abs(scrollY - t) > 4) scrollTo({ top: t, behavior: 'smooth' }); return; }
+      last = scrollY; if (++n < 40) setTimeout(settle, 120);
     };
-    anim = requestAnimationFrame(step);
+    setTimeout(settle, 300);
   };
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
