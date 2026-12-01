@@ -294,6 +294,14 @@
         }
         /* 마지막 장면: 버튼 대신 스크롤 안내를 고지 아래 흐름에 */
         .story-final .scroll-cue--story { position: relative; left: auto; bottom: auto; transform: none; margin-top: 1.2rem; }
+        /* 마지막 안내는 선 대신 V자 두 개가 차례로 내려가며 깜빡임 (위 장면들과 구분) */
+        .story-final .scroll-cue--final { gap: 0; color: rgba(255,255,255,0.88); letter-spacing: 0.08em; }
+        .scroll-cue--final::after { display: none; }
+        .scroll-cue--final span { margin-bottom: 0.35rem; }
+        .cue-chev { display: block; width: 13px; height: 13px; margin-top: -4px; border-right: 2px solid #2EC8D8; border-bottom: 2px solid #2EC8D8; transform: rotate(45deg); opacity: 0; animation: cueChev 1.6s ease-in-out infinite; }
+        .cue-chev + .cue-chev { animation-delay: 0.2s; }
+        @keyframes cueChev { 0% { opacity: 0; transform: translateY(-4px) rotate(45deg); } 45% { opacity: 1; } 100% { opacity: 0; transform: translateY(6px) rotate(45deg); } }
+        @media (prefers-reduced-motion: reduce) { .cue-chev { animation: none; opacity: 0.8; } }
         /* 버튼과 고지 문구 사이 공백: 마지막 장면의 빈 아래쪽으로 고지를 끌어올림 */
         /* 넓은 화면: 왼쪽으로 사라지는 구간을 짧게(얼굴이 가려지지 않게), 야외 사진은 오른쪽으로 조금 이동 */
         @media (min-width: 900px) {
@@ -2036,7 +2044,7 @@ nav.mock-hide{transform:translateY(-100%)}
                         <p class="story-turn" data-step="2">그래서 직접 만들어보기로 했습니다.</p>
                         <div class="story-final" data-step="3">
                             <p class="story-note"><strong class="story-note-key">개인의 경험이며 결과는 사람마다 다릅니다.</strong><br>MYRO는 진단이나 치료를 하지 않으며,<br>피부 상태가 심하면 피부과 진료를 권합니다.</p>
-                            <div class="scroll-cue scroll-cue--story" aria-hidden="true"><span>아래로 스크롤</span></div>
+                            <div class="scroll-cue scroll-cue--story scroll-cue--final" aria-hidden="true"><span>스크롤해서 변화 시작하기</span><i class="cue-chev"></i><i class="cue-chev"></i></div>
                         </div>
                     </div>
                 </div>
