@@ -1776,6 +1776,18 @@ nav.mock-hide{transform:translateY(-100%)}
 #preview-section .kx-hint span{display:inline-flex;align-items:center;gap:.55rem;padding:.6rem 1.15rem .6rem .9rem;border-radius:999px;background:rgba(5,10,20,.62);border:1px solid rgba(46,200,216,.45);font-size:.84rem;font-weight:500;color:#fff;white-space:nowrap;animation:kxPulse 2.2s ease-in-out infinite}
 #preview-section .kx-hint svg{width:18px;height:18px;flex:none;stroke:var(--aqua);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 80%;animation:kxTap 1.6s ease-in-out infinite}
 @keyframes kxPulse{0%,100%{box-shadow:0 0 0 0 rgba(46,200,216,.35)}50%{box-shadow:0 0 0 7px rgba(46,200,216,0)}}
+#preview-section .kx-hint span.nm{border-color:var(--aqua)}
+#preview-section .kx-hint span.nm svg{display:none}
+#preview-section .kx-hint em{font-style:normal;font-weight:400;color:rgba(255,255,255,.55);margin-left:.4rem}
+#preview-section .kd-sum{display:none}
+@media(max-width:860px){#preview-section .kd{margin-top:1.3rem;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1)}
+#preview-section .kd-sum{display:flex;width:100%;align-items:center;justify-content:space-between;padding:1rem .2rem;background:none;border:0;color:#fff;font-family:inherit;font-size:.92rem;font-weight:600;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#preview-section .kd-sum small{display:block;margin-top:.25rem;font-size:.78rem;font-weight:400;color:rgba(255,255,255,.5)}
+#preview-section .kd-sum i{width:9px;height:9px;border-right:1.5px solid var(--aqua);border-bottom:1.5px solid var(--aqua);transform:rotate(45deg) translateY(-3px);transition:transform .3s}
+#preview-section .kd.open .kd-sum i{transform:rotate(225deg) translateY(-2px)}
+#preview-section .kd-body{display:none;padding:0 .2rem 1.2rem}
+#preview-section .kd.open .kd-body{display:block}
+#preview-section .kd .kit-more{margin:1.2rem 0 0}}
 @keyframes kxTap{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(2px) scale(.9)}}
 @media(prefers-reduced-motion:reduce){#preview-section .kx-hint span,#preview-section .kx-hint svg{animation:none}}
 </style>
@@ -2117,9 +2129,14 @@ nav.mock-hide{transform:translateY(-100%)}
     <div class="kit-h"><b>하나씩 찾아 헤맬 필요 없도록</b></div>
     <div class="kitx">
       <div class="kx-stage"><div class="kx-img"><picture><source media="(min-width:861px)" srcset="kit-flatlay-wide.jpg"><img src="kit-flatlay.jpg" alt="MYRO 스타터 키트 구성 예시"></picture><div class="kx-c"><img src="logo-mark.png" alt=""><p>구성과 브랜드는<br>1기 출시 때 공개됩니다</p></div><img class="kx-sym" src="logo-mark.png" alt=""><button type="button" class="hs" data-i="0" aria-label="제품 1" style="--l:16%;--t:5.7%;--w:19.2%;--h:19.6%;--L:30%;--T:7.4%;--W:4.8%;--H:28.3%"></button><button type="button" class="hs" data-i="1" aria-label="제품 2" style="--l:37%;--t:1.4%;--w:10.3%;--h:23.9%;--L:35%;--T:3%;--W:5%;--H:30%"></button><button type="button" class="hs" data-i="2" aria-label="제품 3" style="--l:51.7%;--t:6.3%;--w:20.3%;--h:15%;--L:40.2%;--T:7.7%;--W:6.5%;--H:17%"></button><button type="button" class="hs" data-i="3" aria-label="제품 4" style="--l:75%;--t:10.7%;--w:17.6%;--h:11%;--L:47.7%;--T:8.2%;--W:5.2%;--H:15%"></button><button type="button" class="hs" data-i="4" aria-label="제품 5" style="--l:83.8%;--t:24.6%;--w:13.8%;--h:18.5%;--L:54%;--T:2.7%;--W:3.3%;--H:25.3%"></button><button type="button" class="hs" data-i="5" aria-label="제품 6" style="--l:78.3%;--t:43.2%;--w:13.5%;--h:8.6%;--L:57.5%;--T:13%;--W:4.5%;--H:12.5%"></button><button type="button" class="hs" data-i="6" aria-label="제품 7" style="--l:82.4%;--t:53.5%;--w:14.3%;--h:14.3%;--L:62.6%;--T:10.4%;--W:4.8%;--H:18.8%"></button><button type="button" class="hs" data-i="7" aria-label="제품 8" style="--l:44.1%;--t:72%;--w:25.4%;--h:21.4%;--L:67.7%;--T:2.5%;--W:7.3%;--H:29.5%"></button><button type="button" class="hs" data-i="8" aria-label="제품 9" style="--l:22.3%;--t:77%;--w:21.4%;--h:22.1%;--L:67%;--T:33.5%;--W:8%;--H:27.5%"></button><button type="button" class="hs" data-i="9" aria-label="제품 10" style="--l:0.9%;--t:47.8%;--w:21%;--h:22.5%;--L:64.8%;--T:58%;--W:7.7%;--H:38.7%"></button><button type="button" class="hs" data-i="10" aria-label="제품 11" style="--l:0.9%;--t:69.5%;--w:32.5%;--h:14.6%;--L:50%;--T:65%;--W:15%;--H:30%"></button><button type="button" class="hs" data-i="11" aria-label="제품 12" style="--l:4%;--t:32%;--w:23.2%;--h:17.1%;--L:38.2%;--T:69%;--W:11.3%;--H:22.5%"></button><button type="button" class="hs" data-i="12" aria-label="제품 13" style="--l:1.8%;--t:14.6%;--w:22.5%;--h:17.1%;--L:29.7%;--T:68.8%;--W:6.3%;--H:22.3%"></button><button type="button" class="hs" data-i="13" aria-label="제품 14" style="--l:70%;--t:69.2%;--w:30%;--h:30.8%;--L:20%;--T:28%;--W:17%;--H:40%"></button></div><p class="kx-hint"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.6 1.6 0 0 1 3.2 0V10"/><path d="M12.2 9.6a1.6 1.6 0 0 1 3.2 0V11"/><path d="M15.4 10.6a1.6 1.6 0 0 1 3.2 0v3.9c0 4.3-2.6 7-6.4 7h-.9c-2.2 0-3.8-1-5-2.8l-2.3-3.9a1.5 1.5 0 0 1 2.4-1.7L9 15.6"/></svg>제품을 터치해 구성품을 확인해보세요</span></p></div>
-      <div class="kx-list"><div class="kx-grp"><p class="kx-g">스킨케어</p><ol><li>약산성 클렌징폼</li><li>토너</li><li>토너패드</li><li>수분크림</li><li>선크림</li><li>입술 슬리핑팩</li><li>여드름 패치</li><li>히알루론산 마스크팩</li></ol></div><div class="kx-grp"><p class="kx-g">위생</p><ol><li>1회용 베개커버</li><li>1회용 페이스타올</li><li>세안용 헤어밴드</li><li>폰·손 소독티슈</li><li>기름종이</li></ol></div><div class="kx-grp"><p class="kx-g">함께 오는 것</p><ol><li>키트 박스</li></ol></div><p class="kx-note">예시 이미지 · 실제 구성과 다를 수 있습니다</p></div>
+      <div class="kd">
+        <button type="button" class="kd-sum" aria-expanded="false"><span>구성품 14가지 보기<small>스킨케어 8 · 위생 5 · 키트 박스</small></span><i aria-hidden="true"></i></button>
+        <div class="kd-body">
+<div class="kx-list"><div class="kx-grp"><p class="kx-g">스킨케어</p><ol><li>약산성 클렌징폼</li><li>토너</li><li>토너패드</li><li>수분크림</li><li>선크림</li><li>입술 슬리핑팩</li><li>여드름 패치</li><li>히알루론산 마스크팩</li></ol></div><div class="kx-grp"><p class="kx-g">위생</p><ol><li>1회용 베개커버</li><li>1회용 페이스타올</li><li>세안용 헤어밴드</li><li>폰·손 소독티슈</li><li>기름종이</li></ol></div><div class="kx-grp"><p class="kx-g">함께 오는 것</p><ol><li>키트 박스</li></ol></div><p class="kx-note">예시 이미지 · 실제 구성과 다를 수 있습니다</p></div>
+          <button type="button" class="kit-more" data-open-pack>구성 자세히 보기 →</button>
+        </div>
+      </div>
     </div>
-    <button type="button" class="kit-more" data-open-pack>구성 자세히 보기 →</button>
   </div>
 
   <div class="close">
@@ -3919,6 +3936,9 @@ show(0);
  const release=()=>{clearTimeout(idle);idle=setTimeout(()=>{user=false;start()},2500)};
  H.forEach((b,i)=>{b.addEventListener('mouseenter',()=>{touch(i);set(i)});b.addEventListener('focus',()=>{touch(i);set(i)});b.addEventListener('click',e=>{e.stopPropagation();touch(i);set(cur===i&&matchMedia('(hover:none)').matches?-1:i);release()})});
  img.addEventListener('mouseleave',()=>{set(-1);release()});
+ const hint=document.querySelector('#preview-section .kx-hint span'),hint0=hint&&hint.innerHTML;let ht=null;
+ if(hint)H.forEach((b,i)=>b.addEventListener('click',()=>{const l=L[i];if(!l)return;const g=l.closest('.kx-grp').querySelector('.kx-g').textContent.trim();hint.classList.add('nm');hint.textContent=l.textContent.trim();const e=document.createElement('em');e.textContent='· '+g;hint.appendChild(e);clearTimeout(ht);ht=setTimeout(()=>{hint.classList.remove('nm');hint.innerHTML=hint0},3500)}));
+ const kd=document.querySelector('#preview-section .kd'),ks=kd&&kd.querySelector('.kd-sum');if(ks)ks.addEventListener('click',()=>{const o=kd.classList.toggle('open');ks.setAttribute('aria-expanded',o)});
  L.forEach((l,i)=>{l.addEventListener('mouseenter',()=>{touch(i);set(i)});l.addEventListener('mouseleave',()=>{set(-1);release()});l.addEventListener('click',()=>{touch(i);set(cur===i?-1:i);release()})});
  document.addEventListener('click',e=>{if(!img.contains(e.target)&&!list.contains(e.target)&&user){set(-1);release()}});
  new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis)start();else{stop();if(!user)set(-1)}}),{threshold:.5}).observe(img);addEventListener('resize',()=>{if(cur>=0)set(cur)});})();
