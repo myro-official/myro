@@ -301,7 +301,9 @@
         .cue-chev { display: block; width: 13px; height: 13px; margin-top: -4px; border-right: 2px solid #2EC8D8; border-bottom: 2px solid #2EC8D8; transform: rotate(45deg); opacity: 0; animation: cueChev 1.6s ease-in-out infinite; }
         .cue-chev + .cue-chev { animation-delay: 0.2s; }
         @keyframes cueChev { 0% { opacity: 0; transform: translateY(-4px) rotate(45deg); } 45% { opacity: 1; } 100% { opacity: 0; transform: translateY(6px) rotate(45deg); } }
-        @media (prefers-reduced-motion: reduce) { .cue-chev { animation: none; opacity: 0.8; } }
+        .cue-shine { background: linear-gradient(100deg, rgba(255,255,255,0.55) 35%, #fff 45%, #7fe6f0 50%, #fff 55%, rgba(255,255,255,0.55) 65%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: cueShine 2.8s linear infinite; }
+        @keyframes cueShine { 0% { background-position: 120% 0; } 100% { background-position: -20% 0; } }
+        @media (prefers-reduced-motion: reduce) { .cue-chev { animation: none; opacity: 0.8; } .cue-shine { animation: none; background: none; color: rgba(255,255,255,0.88); } }
         /* 버튼과 고지 문구 사이 공백: 마지막 장면의 빈 아래쪽으로 고지를 끌어올림 */
         /* 넓은 화면: 왼쪽으로 사라지는 구간을 짧게(얼굴이 가려지지 않게), 야외 사진은 오른쪽으로 조금 이동 */
         @media (min-width: 900px) {
@@ -2044,7 +2046,7 @@ nav.mock-hide{transform:translateY(-100%)}
                         <p class="story-turn" data-step="2">그래서 직접 만들어보기로 했습니다.</p>
                         <div class="story-final" data-step="3">
                             <p class="story-note"><strong class="story-note-key">개인의 경험이며 결과는 사람마다 다릅니다.</strong><br>MYRO는 진단이나 치료를 하지 않으며,<br>피부 상태가 심하면 피부과 진료를 권합니다.</p>
-                            <div class="scroll-cue scroll-cue--story scroll-cue--final" aria-hidden="true"><span>스크롤해서 변화 시작하기</span><i class="cue-chev"></i><i class="cue-chev"></i></div>
+                            <div class="scroll-cue scroll-cue--story scroll-cue--final" aria-hidden="true"><span class="cue-shine">스크롤해서 변화 시작하기</span><i class="cue-chev"></i><i class="cue-chev"></i></div>
                         </div>
                     </div>
                 </div>
