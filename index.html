@@ -674,6 +674,14 @@
         .pm-ci { overflow: hidden; }
         .pm-acc.open .pm-ci { padding-bottom: .4rem; }
         .pm-foot { margin-top: 2.2rem; text-align: center; }
+        /* 첫 화면에서 닫기(X)부터 신청 버튼까지 한 번에 보이게 간격을 줄임 */
+        .pm-acc { margin-top: .4rem; }
+        .pm-sub + .pm-acc { margin-top: 1.4rem; }
+        .pm-acc .pm-hb { padding: 1rem 0 .95rem; }
+        .pm-foot { margin-top: 1.3rem; }
+        .pm-foot p { margin-bottom: .8rem; }
+        .pack-modal-panel.pm { max-height: 92dvh; }
+        .pm-hero { height: clamp(90px, calc(92dvh - 500px), 230px); }
         .pm-foot p { font-size: .82rem; color: rgba(255,255,255,.5); margin-bottom: 1rem; }
         .pm-cta { display: block; width: 100%; padding: 1rem; border-radius: 12px; background: #fff; color: #050a14; font-weight: 700; font-size: .95rem; text-decoration: none; text-align: center; transition: transform .2s; }
         .pm-cta:active { transform: scale(.98); }
